@@ -74,9 +74,16 @@ export function ClientsClientPage({ initialClients }: ClientsClientPageProps) {
         createdAt: doc.data().createdAt.toDate(),
       })) as (Omit<Client, 'createdAt'> & { createdAt: Date })[];
       setClients(updatedClients);
+    }, (error) => {
+        console.error("Error fetching clients: ", error);
+        toast({
+            variant: "destructive",
+            title: "Erro ao carregar clientes",
+            description: "Você não tem permissão para visualizar estes dados.",
+        });
     });
     return () => unsubscribe();
-  }, [user]);
+  }, [user, toast]);
 
   const filteredClients = useMemo(() => {
     return clients.filter((client) =>

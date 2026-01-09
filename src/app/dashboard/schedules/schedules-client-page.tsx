@@ -102,9 +102,16 @@ export function SchedulesClientPage({
         dateTime: doc.data().dateTime.toDate(),
       })) as (Omit<Appointment, 'dateTime'> & { dateTime: Date })[];
       setSchedules(updatedSchedules);
+    }, (error) => {
+        console.error("Error fetching schedules: ", error);
+        toast({
+            variant: "destructive",
+            title: "Erro ao carregar agendamentos",
+            description: "Você não tem permissão para visualizar estes dados.",
+        });
     });
     return () => unsubscribe();
-  }, [user]);
+  }, [user, toast]);
 
   const filteredSchedules = useMemo(() => {
     return schedules.filter((schedule) => {
