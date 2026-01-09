@@ -15,6 +15,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { Client } from '@/lib/definitions';
+import { ProcessedClient } from './page';
 import { createClient, updateClient } from '../actions';
 import { useState } from 'react';
 import { useAuth } from '@/lib/auth';
@@ -33,8 +34,8 @@ const ClientForm = ({ client, onFinished }: ClientFormProps) => {
 }
 
 
-interface ClientFormProps {
-  client?: (Omit<Client, 'createdAt'> & { createdAt: Date }) | null;
+export interface ClientFormProps {
+  client?: ProcessedClient | null;
   onFinished: () => void;
 }
 

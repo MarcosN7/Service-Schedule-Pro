@@ -20,6 +20,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { MoreHorizontal, PlusCircle, Phone } from 'lucide-react';
 import { Client } from '@/lib/definitions';
+import { ProcessedClient } from './page';
 import {
   Dialog,
   DialogContent,
@@ -27,7 +28,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { ClientForm } from './client-form';
+import { ClientForm, ClientFormProps } from './client-form';
 import { Input } from '@/components/ui/input';
 import { useAuth } from '@/lib/auth';
 import { collection, onSnapshot, query, where, orderBy } from 'firebase/firestore';
@@ -50,7 +51,7 @@ import Link from 'next/link';
 import { useTranslation } from '@/lib/i18n';
 
 interface ClientsClientPageProps {
-  initialClients: (Omit<Client, 'createdAt'> & { createdAt: Date })[];
+  initialClients: ProcessedClient[];
 }
 
 export function ClientsClientPage({ initialClients }: ClientsClientPageProps) {
@@ -60,7 +61,7 @@ export function ClientsClientPage({ initialClients }: ClientsClientPageProps) {
   const { toast } = useToast();
   const [clients, setClients] = useState(initialClients);
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const [selectedClient, setSelectedClient] = useState<(Omit<Client, 'createdAt'> & { createdAt: Date }) | null>(null);
+  const [selectedClient, setSelectedClient] = useState<ProcessedClient | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(() => {
@@ -71,11 +72,19 @@ export function ClientsClientPage({ initialClients }: ClientsClientPageProps) {
       orderBy('name', 'asc')
     );
     const unsubscribe = onSnapshot(q, (querySnapshot) => {
-      const updatedClients = querySnapshot.docs.map((doc) => ({
-        id: doc.id,
-        ...doc.data(),
-        createdAt: doc.data().createdAt.toDate(),
-      })) as (Omit<Client, 'createdAt'> & { createdAt: Date })[];
+      const updatedClients = querySnapshot.docs.map((doc) => {
+        const data = doc.data();
+        const processed: ProcessedClient = {
+            id: doc.id,
+            ...data,
+            createdAt: data.createdAt.toDate(),
+        } as ProcessedClient;
+
+        if (data.lastServiceDate) {
+            processed.lastServiceDate = data.lastServiceDate.toDate();
+        }
+        return processed;
+      });
       setClients(updatedClients);
     }, (error) => {
         console.error("Error fetching clients: ", error);

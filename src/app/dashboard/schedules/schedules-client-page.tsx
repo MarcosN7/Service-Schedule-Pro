@@ -19,11 +19,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { MoreHorizontal, PlusCircle } from 'lucide-react';
-import { format } from 'date-fns';
+import { format, Locale } from 'date-fns';
 import { enUS, es, ptBR } from 'date-fns/locale';
 import { Appointment, Client, AppointmentStatus } from '@/lib/definitions';
+import { ProcessedAppointment } from './page';
 import { STATUS_COLORS, APPOINTMENT_STATUS_KEYS } from '@/lib/constants';
 import {
   Dialog,
@@ -32,7 +34,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { ScheduleForm } from './schedule-form';
+import { ScheduleForm, ScheduleFormProps } from './schedule-form';
 import { Input } from '@/components/ui/input';
 import {
   Select,
@@ -73,7 +75,7 @@ const locales: { [key: string]: Locale } = {
 };
 
 interface SchedulesClientPageProps {
-  initialSchedules: (Omit<Appointment, 'dateTime'> & { dateTime: Date })[];
+  initialSchedules: ProcessedAppointment[];
   clients: Client[];
 }
 
@@ -88,9 +90,7 @@ export function SchedulesClientPage({
   const [schedules, setSchedules] = useState(initialSchedules);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const [selectedSchedule, setSelectedSchedule] = useState<
-    (Omit<Appointment, 'dateTime'> & { dateTime: Date }) | null
-  >(null);
+  const [selectedSchedule, setSelectedSchedule] = useState<ProcessedAppointment | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('Todos');
 
@@ -102,11 +102,16 @@ export function SchedulesClientPage({
       orderBy('dateTime', 'desc')
     );
     const unsubscribe = onSnapshot(q, (querySnapshot) => {
-      const updatedSchedules = querySnapshot.docs.map((doc) => ({
-        id: doc.id,
-        ...doc.data(),
-        dateTime: doc.data().dateTime.toDate(),
-      })) as (Omit<Appointment, 'dateTime'> & { dateTime: Date })[];
+      const updatedSchedules = querySnapshot.docs.map((doc) => {
+          const data = doc.data();
+          return {
+            id: doc.id,
+            ...data,
+            dateTime: data.dateTime.toDate(),
+            createdAt: data.createdAt.toDate(),
+            updatedAt: data.updatedAt.toDate(),
+          } as ProcessedAppointment;
+      });
       setSchedules(updatedSchedules);
     }, (error) => {
         console.error("Error fetching schedules: ", error);
