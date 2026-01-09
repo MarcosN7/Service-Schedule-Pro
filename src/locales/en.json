@@ -1,0 +1,256 @@
+{
+  "common": {
+    "email": "Email",
+    "password": "Password",
+    "sending": "Sending...",
+    "logging_in": "Logging in...",
+    "saving": "Saving...",
+    "open_menu": "Open menu",
+    "actions": "Actions",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirmation_title": "Are you sure?",
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "unauthenticated": "You need to be logged in to see this page."
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "schedules": "Schedules",
+    "clients": "Clients",
+    "reports": "Reports"
+  },
+  "login": {
+    "title": "Login",
+    "description": "Access your account to manage your services.",
+    "forgot_password": "Forgot password?",
+    "submit_button": "Login",
+    "no_account": "Don't have an account?",
+    "sign_up": "Sign up",
+    "toast": {
+      "success_title": "Login successful!",
+      "success_description": "Redirecting to dashboard...",
+      "error_title": "Login Error",
+      "error_description": "Invalid email or password. Please try again."
+    },
+    "validation": {
+      "invalid_email": "Please enter a valid email.",
+      "password_length": "Password must be at least 6 characters."
+    }
+  },
+  "signup": {
+    "title": "Sign Up",
+    "description": "Create your account to start managing your services.",
+    "full_name": "Full Name",
+    "full_name_placeholder": "Your name",
+    "password_placeholder": "Minimum 6 characters",
+    "submit_button": "Create account",
+    "creating_account": "Creating account...",
+    "have_account": "Already have an account?",
+    "login": "Login",
+    "toast": {
+      "success_title": "Account created successfully!",
+      "success_description": "You will be redirected to the dashboard.",
+      "error_title": "Signup Error",
+      "error_description_default": "An error occurred while creating your account. Please try again.",
+      "error_email_in_use": "This email is already in use. Try logging in."
+    },
+    "validation": {
+      "name_length": "Name must be at least 2 characters.",
+      "invalid_email": "Please enter a valid email.",
+      "password_length": "Password must be at least 6 characters."
+    }
+  },
+  "forgot_password": {
+    "form": {
+      "title": "Forgot password?",
+      "description": "Enter your email and we'll send you a link to reset your password.",
+      "submit_button": "Send link",
+      "back_to_login": "Back to Login"
+    },
+    "submitted": {
+      "title": "Check your Email",
+      "description": "We sent a link to reset your password. If you don't find it, check your spam folder.",
+      "back_to_login": "Back to Login"
+    },
+    "toast": {
+      "error_title": "Error sending email",
+      "error_description": "Could not send reset email. Check the email and try again."
+    },
+    "validation": {
+      "invalid_email": "Please enter a valid email."
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "description": "Overview of your schedules and clients.",
+    "layout": {
+      "toggle_nav": "Toggle navigation menu",
+      "nav_menu": "Navigation Menu",
+      "main_nav": "Main application navigation menu."
+    },
+    "stats": {
+      "upcoming": "Upcoming Schedules (Today)",
+      "upcoming_desc": "Services scheduled for today",
+      "total_clients": "Total Clients",
+      "total_clients_desc": "Total registered clients",
+      "completed_services": "Completed Services",
+      "completed_services_desc": "This month"
+    }
+  },
+  "clients": {
+    "title": "Clients",
+    "description": "Manage your client list.",
+    "search_placeholder": "Search by name...",
+    "new_client_button": "New Client",
+    "edit_client_title": "Edit Client",
+    "new_client_title": "New Client",
+    "no_clients_found": "No clients found.",
+    "delete_confirmation_description": "This action cannot be undone. This will permanently delete the client and their data.",
+    "table": {
+      "name": "Name",
+      "phone": "Phone",
+      "address": "Address",
+      "actions": "Actions"
+    },
+    "toast": {
+      "load_error_title": "Error loading clients",
+      "load_error_description": "You do not have permission to view this data.",
+      "delete_success": "Client deleted successfully!",
+      "delete_error": "Error deleting client."
+    }
+  },
+  "client_form": {
+    "name_label": "Full Name",
+    "name_placeholder": "Client's name",
+    "phone_label": "Phone / WhatsApp",
+    "address_label": "Address",
+    "address_placeholder": "Street, number, neighborhood, city",
+    "submit_button": "Save Client",
+    "toast": {
+      "not_authenticated": "You are not authenticated.",
+      "update_success": "Client updated successfully!",
+      "create_success": "Client created successfully!",
+      "error_title": "An error occurred",
+      "error_description": "Could not save client data."
+    },
+    "validation": {
+      "name_length": "Name must be at least 2 characters.",
+      "invalid_phone": "Invalid phone number.",
+      "address_length": "Address too short."
+    }
+  },
+  "schedules": {
+    "title": "Schedules",
+    "description": "Manage your services and view your schedule.",
+    "search_placeholder": "Search by client...",
+    "status_placeholder": "Status",
+    "all_statuses": "All Statuses",
+    "new_appointment_button": "New Schedule",
+    "edit_appointment_title": "Edit Schedule",
+    "new_appointment_title": "New Schedule",
+    "no_schedules_found": "No schedules found for the selected date or filters.",
+    "delete_confirmation_description": "This action cannot be undone. This will permanently delete the schedule.",
+    "table": {
+      "client": "Client",
+      "service": "Service",
+      "status": "Status",
+      "time": "Time",
+      "actions": "Actions"
+    },
+    "toast": {
+      "load_error_title": "Error loading schedules",
+      "load_error_description": "You do not have permission to view this data.",
+      "delete_success": "Schedule deleted successfully!",
+      "delete_error": "Error deleting schedule."
+    }
+  },
+  "schedule_form": {
+    "client_label": "Client",
+    "client_placeholder": "Select a client",
+    "service_type_label": "Service Type",
+    "service_type_placeholder": "Select the service",
+    "status_label": "Status",
+    "status_placeholder": "Select the status",
+    "date_label": "Date",
+    "date_placeholder": "Choose a date",
+    "time_label": "Time",
+    "value_label": "Value ($)",
+    "notes_label": "Notes",
+    "notes_placeholder": "Details about the service, necessary parts, etc.",
+    "submit_button": "Save Schedule",
+    "toast": {
+      "not_authenticated": "You are not authenticated.",
+      "client_not_found": "Client not found.",
+      "update_success": "Schedule updated successfully!",
+      "create_success": "Schedule created successfully!",
+      "error_title": "An error occurred",
+      "error_description": "Could not save the schedule."
+    },
+    "validation": {
+        "select_client": "Select a client.",
+        "select_service_type": "Select a service type.",
+        "date_required": "Date is required.",
+        "time_required": "Time is required.",
+        "select_status": "Select a status."
+    }
+  },
+  "reports": {
+    "title": "Reports",
+    "description": "Generate service reports for analysis and decision-making.",
+    "generator": {
+      "title": "Service Report Generator",
+      "description": "Select a period to generate a detailed report of services provided.",
+      "select_period": "Select a period",
+      "generate_button": "Generate Report",
+      "generating": "Generating...",
+      "report_generated_title": "Generated Report",
+      "print_button": "Print Report",
+      "print_title": "Service Report",
+      "validation": {
+        "select_period": "Select a period."
+      },
+      "toast": {
+        "error_title": "Error generating report",
+        "error_description": "Could not generate the report. Try again later."
+      }
+    }
+  },
+  "upcoming_schedules": {
+    "title": "Upcoming Schedules",
+    "description": "Your next 3 appointments.",
+    "no_schedules": "No upcoming appointments found."
+  },
+  "schedules_by_day_chart": {
+    "title": "Schedules of the Week",
+    "description": "Count of services scheduled for each day of the current week.",
+    "no_schedules": "No schedules this week."
+  },
+  "week_days": {
+    "sun": "Sun",
+    "mon": "Mon",
+    "tue": "Tue",
+    "wed": "Wed",
+    "thu": "Thu",
+    "fri": "Fri",
+    "sat": "Sat"
+  },
+  "service_types": {
+    "cleaning": "Cleaning",
+    "installation": "Installation",
+    "repair": "Repair",
+    "preventive_maintenance": "Preventive Maintenance"
+  },
+  "appointment_statuses": {
+    "pending": "Pending",
+    "confirmed": "Confirmed",
+    "completed": "Completed",
+    "canceled": "Canceled"
+  },
+  "user_button": {
+      "logout": "Logout"
+  },
+  "language_switcher": {
+    "language": "Language"
+  }
+}

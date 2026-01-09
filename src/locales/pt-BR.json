@@ -1,0 +1,256 @@
+{
+  "common": {
+    "email": "Email",
+    "password": "Senha",
+    "sending": "Enviando...",
+    "logging_in": "Entrando...",
+    "saving": "Salvando...",
+    "open_menu": "Abrir menu",
+    "actions": "Ações",
+    "edit": "Editar",
+    "delete": "Deletar",
+    "confirmation_title": "Você tem certeza?",
+    "cancel": "Cancelar",
+    "continue": "Continuar",
+    "unauthenticated": "Você precisa estar logado para ver esta página."
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "schedules": "Agendamentos",
+    "clients": "Clientes",
+    "reports": "Relatórios"
+  },
+  "login": {
+    "title": "Login",
+    "description": "Acesse sua conta para gerenciar seus serviços.",
+    "forgot_password": "Esqueceu a senha?",
+    "submit_button": "Entrar",
+    "no_account": "Não tem uma conta?",
+    "sign_up": "Cadastre-se",
+    "toast": {
+      "success_title": "Login bem-sucedido!",
+      "success_description": "Redirecionando para o dashboard...",
+      "error_title": "Erro no login",
+      "error_description": "Email ou senha inválidos. Por favor, tente novamente."
+    },
+    "validation": {
+      "invalid_email": "Por favor, insira um email válido.",
+      "password_length": "A senha deve ter no mínimo 6 caracteres."
+    }
+  },
+  "signup": {
+    "title": "Cadastro",
+    "description": "Crie sua conta para começar a gerenciar seus serviços.",
+    "full_name": "Nome Completo",
+    "full_name_placeholder": "Seu nome",
+    "password_placeholder": "Mínimo 6 caracteres",
+    "submit_button": "Criar conta",
+    "creating_account": "Criando conta...",
+    "have_account": "Já tem uma conta?",
+    "login": "Faça login",
+    "toast": {
+      "success_title": "Conta criada com sucesso!",
+      "success_description": "Você será redirecionado para o dashboard.",
+      "error_title": "Erro no cadastro",
+      "error_description_default": "Ocorreu um erro ao criar sua conta. Tente novamente.",
+      "error_email_in_use": "Este email já está em uso. Tente fazer login."
+    },
+    "validation": {
+      "name_length": "O nome deve ter no mínimo 2 caracteres.",
+      "invalid_email": "Por favor, insira um email válido.",
+      "password_length": "A senha deve ter no mínimo 6 caracteres."
+    }
+  },
+  "forgot_password": {
+    "form": {
+      "title": "Esqueceu a senha?",
+      "description": "Digite seu email e enviaremos um link para redefinir sua senha.",
+      "submit_button": "Enviar link",
+      "back_to_login": "Voltar para o Login"
+    },
+    "submitted": {
+      "title": "Verifique seu Email",
+      "description": "Enviamos um link para redefinir sua senha. Se não o encontrar, verifique sua caixa de spam.",
+      "back_to_login": "Voltar para o Login"
+    },
+    "toast": {
+      "error_title": "Erro ao enviar email",
+      "error_description": "Não foi possível enviar o email de redefinição. Verifique o email e tente novamente."
+    },
+    "validation": {
+      "invalid_email": "Por favor, insira um email válido."
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "description": "Visão geral dos seus agendamentos e clientes.",
+    "layout": {
+      "toggle_nav": "Alternar menu de navegação",
+      "nav_menu": "Menu de Navegação",
+      "main_nav": "Menu principal de navegação do aplicativo."
+    },
+    "stats": {
+      "upcoming": "Próximos Agendamentos (Hoje)",
+      "upcoming_desc": "Serviços agendados para hoje",
+      "total_clients": "Clientes Totais",
+      "total_clients_desc": "Total de clientes cadastrados",
+      "completed_services": "Serviços Concluídos",
+      "completed_services_desc": "Este mês"
+    }
+  },
+  "clients": {
+    "title": "Clientes",
+    "description": "Gerencie sua lista de clientes.",
+    "search_placeholder": "Buscar por nome...",
+    "new_client_button": "Novo Cliente",
+    "edit_client_title": "Editar Cliente",
+    "new_client_title": "Novo Cliente",
+    "no_clients_found": "Nenhum cliente encontrado.",
+    "delete_confirmation_description": "Essa ação não pode ser desfeita. Isso irá deletar permanentemente o cliente e seus dados.",
+    "table": {
+      "name": "Nome",
+      "phone": "Telefone",
+      "address": "Endereço",
+      "actions": "Ações"
+    },
+    "toast": {
+      "load_error_title": "Erro ao carregar clientes",
+      "load_error_description": "Você não tem permissão para visualizar estes dados.",
+      "delete_success": "Cliente deletado com sucesso!",
+      "delete_error": "Erro ao deletar cliente."
+    }
+  },
+  "client_form": {
+    "name_label": "Nome Completo",
+    "name_placeholder": "Nome do cliente",
+    "phone_label": "Telefone / WhatsApp",
+    "address_label": "Endereço",
+    "address_placeholder": "Rua, número, bairro, cidade",
+    "submit_button": "Salvar Cliente",
+    "toast": {
+      "not_authenticated": "Você não está autenticado.",
+      "update_success": "Cliente atualizado com sucesso!",
+      "create_success": "Cliente criado com sucesso!",
+      "error_title": "Ocorreu um erro",
+      "error_description": "Não foi possível salvar os dados do cliente."
+    },
+    "validation": {
+      "name_length": "O nome deve ter pelo menos 2 caracteres.",
+      "invalid_phone": "Número de telefone inválido.",
+      "address_length": "Endereço muito curto."
+    }
+  },
+  "schedules": {
+    "title": "Agendamentos",
+    "description": "Gerencie seus serviços e visualize sua agenda.",
+    "search_placeholder": "Buscar por cliente...",
+    "status_placeholder": "Status",
+    "all_statuses": "Todos Status",
+    "new_appointment_button": "Novo Agendamento",
+    "edit_appointment_title": "Editar Agendamento",
+    "new_appointment_title": "Novo Agendamento",
+    "no_schedules_found": "Nenhum agendamento encontrado para a data ou filtros selecionados.",
+    "delete_confirmation_description": "Essa ação não pode ser desfeita. Isso irá deletar permanentemente o agendamento.",
+    "table": {
+      "client": "Cliente",
+      "service": "Serviço",
+      "status": "Status",
+      "time": "Horário",
+      "actions": "Ações"
+    },
+    "toast": {
+      "load_error_title": "Erro ao carregar agendamentos",
+      "load_error_description": "Você não tem permissão para visualizar estes dados.",
+      "delete_success": "Agendamento deletado com sucesso!",
+      "delete_error": "Erro ao deletar agendamento."
+    }
+  },
+  "schedule_form": {
+    "client_label": "Cliente",
+    "client_placeholder": "Selecione um cliente",
+    "service_type_label": "Tipo de Serviço",
+    "service_type_placeholder": "Selecione o serviço",
+    "status_label": "Status",
+    "status_placeholder": "Selecione o status",
+    "date_label": "Data",
+    "date_placeholder": "Escolha uma data",
+    "time_label": "Hora",
+    "value_label": "Valor (R$)",
+    "notes_label": "Anotações",
+    "notes_placeholder": "Detalhes sobre o serviço, peças necessárias, etc.",
+    "submit_button": "Salvar Agendamento",
+    "toast": {
+      "not_authenticated": "Você não está autenticado.",
+      "client_not_found": "Cliente não encontrado.",
+      "update_success": "Agendamento atualizado com sucesso!",
+      "create_success": "Agendamento criado com sucesso!",
+      "error_title": "Ocorreu um erro",
+      "error_description": "Não foi possível salvar o agendamento."
+    },
+    "validation": {
+        "select_client": "Selecione um cliente.",
+        "select_service_type": "Selecione um tipo de serviço.",
+        "date_required": "A data é obrigatória.",
+        "time_required": "A hora é obrigatória.",
+        "select_status": "Selecione um status."
+    }
+  },
+  "reports": {
+    "title": "Relatórios",
+    "description": "Gere relatórios de serviço para análise e tomada de decisão.",
+    "generator": {
+      "title": "Gerador de Relatório de Serviço",
+      "description": "Selecione um período para gerar um relatório detalhado dos serviços prestados.",
+      "select_period": "Selecione um período",
+      "generate_button": "Gerar Relatório",
+      "generating": "Gerando...",
+      "report_generated_title": "Relatório Gerado",
+      "print_button": "Imprimir Relatório",
+      "print_title": "Relatório de Serviço",
+      "validation": {
+        "select_period": "Selecione um período."
+      },
+      "toast": {
+        "error_title": "Erro ao gerar relatório",
+        "error_description": "Não foi possível gerar o relatório. Tente novamente mais tarde."
+      }
+    }
+  },
+  "upcoming_schedules": {
+    "title": "Próximos Agendamentos",
+    "description": "Seus próximos 3 compromissos.",
+    "no_schedules": "Nenhum agendamento futuro encontrado."
+  },
+  "schedules_by_day_chart": {
+    "title": "Agendamentos da Semana",
+    "description": "Contagem de serviços agendados para cada dia da semana atual.",
+    "no_schedules": "Nenhum agendamento esta semana."
+  },
+  "week_days": {
+    "sun": "Dom",
+    "mon": "Seg",
+    "tue": "Ter",
+    "wed": "Qua",
+    "thu": "Qui",
+    "fri": "Sex",
+    "sat": "Sáb"
+  },
+  "service_types": {
+    "cleaning": "Limpeza",
+    "installation": "Instalação",
+    "repair": "Reparo",
+    "preventive_maintenance": "Manutenção Preventiva"
+  },
+  "appointment_statuses": {
+    "pending": "Pendente",
+    "confirmed": "Confirmado",
+    "completed": "Concluído",
+    "canceled": "Cancelado"
+  },
+  "user_button": {
+      "logout": "Sair"
+  },
+  "language_switcher": {
+    "language": "Idioma"
+  }
+}
