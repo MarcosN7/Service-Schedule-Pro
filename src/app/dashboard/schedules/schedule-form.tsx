@@ -214,7 +214,7 @@ export function ScheduleForm({
                         <FormControl>
                         <SelectTrigger>
                             <SelectValue placeholder="Selecione o status" />
-                        </Trigger>
+                        </SelectTrigger>
                         </FormControl>
                         <SelectContent>
                         {APPOINTMENT_STATUSES.map((status) => (
