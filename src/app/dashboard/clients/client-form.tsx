@@ -44,7 +44,11 @@ export function ClientForm({ client, onFinished }: ClientFormProps) {
         phone: client.phone,
         address: client.address,
       }
-    : {};
+    : {
+        name: '',
+        phone: '',
+        address: '',
+      };
 
   const form = useForm<ClientFormValues>({
     resolver: zodResolver(clientFormSchema),

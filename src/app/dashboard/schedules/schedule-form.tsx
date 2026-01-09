@@ -86,8 +86,12 @@ export function ScheduleForm({
         value: schedule.value || 0,
       }
     : {
+        clientId: '',
+        date: new Date(),
         status: 'Pendente',
         time: '09:00',
+        notes: '',
+        value: 0,
       };
 
   const form = useForm<ScheduleFormValues>({
