@@ -1,11 +1,12 @@
 'use client';
 import { getDocs, collection, query, where, orderBy, Timestamp } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
+import { useFirebase } from '@/firebase/provider';
 import { Appointment, Client } from '@/lib/definitions';
 import { SchedulesClientPage } from './schedules-client-page';
 import { useAuth } from '@/lib/auth';
 import { useState, useEffect } from 'react';
 import Loading from '../loading';
+import { useTranslation } from '@/lib/i18n';
 
 type ProcessedAppointment = Omit<Appointment, 'dateTime' | 'createdAt' | 'updatedAt'> & {
     dateTime: Date;
@@ -14,7 +15,9 @@ type ProcessedAppointment = Omit<Appointment, 'dateTime' | 'createdAt' | 'update
 };
 
 export default function SchedulesPage() {
+    const { t } = useTranslation();
     const { user } = useAuth();
+    const { db } = useFirebase();
     const [schedules, setSchedules] = useState<ProcessedAppointment[]>([]);
     const [clients, setClients] = useState<Client[]>([]);
     const [loading, setLoading] = useState(true);
@@ -71,22 +74,22 @@ export default function SchedulesPage() {
             setLoading(false);
         });
 
-    }, [user]);
+    }, [user, db]);
 
     if (loading) {
         return <Loading />;
     }
 
     if (!user) {
-        return <p>Você precisa estar logado para ver os agendamentos.</p>;
+        return <p>{t('common.unauthenticated')}</p>;
     }
 
   return (
     <div className="flex flex-col gap-8">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Agendamentos</h1>
+        <h1 className="text-3xl font-bold tracking-tight">{t('schedules.title')}</h1>
         <p className="text-muted-foreground">
-          Gerencie seus serviços e visualize sua agenda.
+          {t('schedules.description')}
         </p>
       </div>
       <SchedulesClientPage initialSchedules={schedules} clients={clients}/>

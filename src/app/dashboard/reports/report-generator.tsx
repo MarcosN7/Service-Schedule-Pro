@@ -6,7 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { CalendarIcon } from 'lucide-react';
 import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
+import { enUS, es, ptBR } from 'date-fns/locale';
 import { DateRange } from 'react-day-picker';
 
 import { Button } from '@/components/ui/button';
@@ -27,24 +27,38 @@ import {
 } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { generateServiceReport } from '@/ai/flows/generate-service-report';
+import { useTranslation } from '@/lib/i18n';
 
-const reportSchema = z.object({
-  dateRange: z
-    .object({
-      from: z.date(),
-      to: z.date(),
-    })
-    .refine((data) => data.from && data.to, {
-      message: 'Selecione um período.',
-    }),
-});
+const locales: { [key: string]: Locale } = {
+  en: enUS,
+  es: es,
+  'pt-BR': ptBR,
+};
 
-type ReportFormValues = z.infer<typeof reportSchema>;
+const ReportGenerator = () => {
+    const { t, language } = useTranslation();
+    const reportSchema = z.object({
+        dateRange: z
+          .object({
+            from: z.date(),
+            to: z.date(),
+          })
+          .refine((data) => data.from && data.to, {
+            message: t('reports.generator.validation.select_period'),
+          }),
+      });
 
-export function ReportGenerator() {
+    return <ReportGeneratorComponent reportSchema={reportSchema} language={language} />
+}
+
+
+function ReportGeneratorComponent({reportSchema, language}: {reportSchema: any, language: string}) {
+  const { t } = useTranslation();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [report, setReport] = useState<string | null>(null);
+
+  type ReportFormValues = z.infer<typeof reportSchema>;
 
   const form = useForm<ReportFormValues>({
     resolver: zodResolver(reportSchema),
@@ -62,9 +76,8 @@ export function ReportGenerator() {
     } catch (error) {
       toast({
         variant: 'destructive',
-        title: 'Erro ao gerar relatório',
-        description:
-          'Não foi possível gerar o relatório. Tente novamente mais tarde.',
+        title: t('reports.generator.toast.error_title'),
+        description: t('reports.generator.toast.error_description'),
       });
     } finally {
       setLoading(false);
@@ -74,10 +87,10 @@ export function ReportGenerator() {
   const handlePrint = () => {
     const printWindow = window.open('', '', 'height=600,width=800');
     if (printWindow) {
-      printWindow.document.write('<html><head><title>Relatório de Serviço</title>');
+      printWindow.document.write(`<html><head><title>${t('reports.generator.print_title')}</title>`);
       printWindow.document.write('<style>body { font-family: sans-serif; } pre { white-space: pre-wrap; word-wrap: break-word; }</style>');
       printWindow.document.write('</head><body>');
-      printWindow.document.write('<h1>Relatório de Serviço</h1>');
+      printWindow.document.write(`<h1>${t('reports.generator.print_title')}</h1>`);
       printWindow.document.write(`<pre>${report}</pre>`);
       printWindow.document.write('</body></html>');
       printWindow.document.close();
@@ -85,12 +98,14 @@ export function ReportGenerator() {
     }
   };
 
+  const locale = locales[language] || ptBR;
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Gerador de Relatório de Serviço</CardTitle>
+        <CardTitle>{t('reports.generator.title')}</CardTitle>
         <CardDescription>
-          Selecione um período para gerar um relatório detalhado dos serviços prestados.
+          {t('reports.generator.description')}
         </CardDescription>
       </CardHeader>
       <form onSubmit={form.handleSubmit(onSubmit)}>
@@ -110,14 +125,14 @@ export function ReportGenerator() {
                   {form.watch('dateRange.from') ? (
                     form.watch('dateRange.to') ? (
                       <>
-                        {format(form.watch('dateRange.from'), 'LLL dd, y', {locale: ptBR})} -{' '}
-                        {format(form.watch('dateRange.to'), 'LLL dd, y', {locale: ptBR})}
+                        {format(form.watch('dateRange.from'), 'LLL dd, y', {locale})} -{' '}
+                        {format(form.watch('dateRange.to'), 'LLL dd, y', {locale})}
                       </>
                     ) : (
-                      format(form.watch('dateRange.from'), 'LLL dd, y', {locale: ptBR})
+                      format(form.watch('dateRange.from'), 'LLL dd, y', {locale})
                     )
                   ) : (
-                    <span>Selecione um período</span>
+                    <span>{t('reports.generator.select_period')}</span>
                   )}
                 </Button>
               </PopoverTrigger>
@@ -129,7 +144,7 @@ export function ReportGenerator() {
                   selected={form.watch('dateRange') as DateRange}
                   onSelect={(range) => form.setValue('dateRange', range as any)}
                   numberOfMonths={2}
-                  locale={ptBR}
+                  locale={locale}
                 />
               </PopoverContent>
             </Popover>
@@ -138,7 +153,7 @@ export function ReportGenerator() {
         </CardContent>
         <CardFooter className="border-t px-6 py-4">
           <Button type="submit" disabled={loading}>
-            {loading ? 'Gerando...' : 'Gerar Relatório'}
+            {loading ? t('reports.generator.generating') : t('reports.generator.generate_button')}
           </Button>
         </CardFooter>
       </form>
@@ -151,15 +166,16 @@ export function ReportGenerator() {
 
       {report && (
         <div className="p-6">
-          <CardTitle className="mb-4">Relatório Gerado</CardTitle>
+          <CardTitle className="mb-4">{t('reports.generator.report_generated_title')}</CardTitle>
           <Card className="bg-muted/50 p-4">
             <pre className="whitespace-pre-wrap text-sm font-sans">{report}</pre>
           </Card>
            <Button onClick={handlePrint} className="mt-4">
-            Imprimir Relatório
+            {t('reports.generator.print_button')}
           </Button>
         </div>
       )}
     </Card>
   );
 }
+export { ReportGenerator };

@@ -10,7 +10,7 @@ import {
   limit,
   getCountFromServer,
 } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
+import { useFirebase } from '@/firebase/provider';
 import { useAuth } from '@/lib/auth';
 import { StatCard } from '@/components/stat-card';
 import { Users, Wrench, CheckCircle } from 'lucide-react';
@@ -19,6 +19,7 @@ import { SchedulesByDayChart } from '@/components/dashboard/schedules-by-day-cha
 import { UpcomingSchedules } from '@/components/dashboard/upcoming-schedules';
 import { useEffect, useState } from 'react';
 import Loading from './loading';
+import { useTranslation } from '@/lib/i18n';
 
 interface DashboardData {
   upcomingSchedules: Appointment[];
@@ -28,7 +29,9 @@ interface DashboardData {
 }
 
 export default function DashboardPage() {
+    const { t } = useTranslation();
     const { user } = useAuth();
+    const { db } = useFirebase();
     const [data, setData] = useState<DashboardData | null>(null);
     const [loading, setLoading] = useState(true);
 
@@ -41,7 +44,6 @@ export default function DashboardPage() {
             const startOfToday = new Date(now.setHours(0, 0, 0, 0));
             const endOfToday = new Date(now.setHours(23, 59, 59, 999));
         
-            // Upcoming schedules
             const upcomingQuery = query(
                 collection(db, 'appointments'),
                 where('userId', '==', userId),
@@ -50,7 +52,6 @@ export default function DashboardPage() {
                 limit(3)
             );
         
-            // This month's completed services
             const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
             const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59, 999);
             
@@ -62,10 +63,8 @@ export default function DashboardPage() {
                 where('dateTime', '<=', Timestamp.fromDate(endOfMonth))
             );
             
-            // Total clients
             const clientsQuery = query(collection(db, 'clients'), where('userId', '==', userId));
             
-            // Schedules for this week for chart
             const startOfWeek = new Date(startOfToday);
             startOfWeek.setDate(startOfWeek.getDate() - startOfWeek.getDay());
             const endOfWeek = new Date(startOfWeek);
@@ -115,7 +114,7 @@ export default function DashboardPage() {
         }
 
         getDashboardData(user.uid);
-    }, [user]);
+    }, [user, db]);
 
     if (loading) {
         return <Loading />;
@@ -130,27 +129,27 @@ export default function DashboardPage() {
   return (
     <div className="flex flex-col gap-8">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
-        <p className="text-muted-foreground">Visão geral dos seus agendamentos e clientes.</p>
+        <h1 className="text-3xl font-bold tracking-tight">{t('dashboard.title')}</h1>
+        <p className="text-muted-foreground">{t('dashboard.description')}</p>
       </div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <StatCard
-          title="Próximos Agendamentos (Hoje)"
+          title={t('dashboard.stats.upcoming')}
           value={upcomingSchedules.filter(s => new Date(s.dateTime.seconds * 1000).toDateString() === new Date().toDateString()).length}
           icon={Wrench}
-          description="Serviços agendados para hoje"
+          description={t('dashboard.stats.upcoming_desc')}
         />
         <StatCard
-          title="Clientes Totais"
+          title={t('dashboard.stats.total_clients')}
           value={totalClientsCount}
           icon={Users}
-          description="Total de clientes cadastrados"
+          description={t('dashboard.stats.total_clients_desc')}
         />
         <StatCard
-          title="Serviços Concluídos"
+          title={t('dashboard.stats.completed_services')}
           value={completedThisMonthCount}
           icon={CheckCircle}
-          description="Este mês"
+          description={t('dashboard.stats.completed_services_desc')}
         />
       </div>
 

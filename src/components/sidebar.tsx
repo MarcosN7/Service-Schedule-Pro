@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { cn } from '@/lib/utils';
 import { NAV_LINKS } from '@/lib/constants';
 import { Logo } from './logo';
 import { Button } from './ui/button';
+import { useTranslation } from '@/lib/i18n';
 
 export function Sidebar() {
   const pathname = usePathname();
+  const { t } = useTranslation();
 
   return (
     <aside className="hidden w-64 flex-col border-r bg-card lg:flex">
@@ -24,7 +25,7 @@ export function Sidebar() {
                 className="w-full justify-start"
               >
                 <link.icon className="mr-3 h-5 w-5" />
-                {link.label}
+                {t(link.labelKey)}
               </Button>
             </Link>
           ))}

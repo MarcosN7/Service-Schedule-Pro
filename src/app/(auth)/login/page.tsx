@@ -7,8 +7,9 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { signInWithEmailAndPassword } from 'firebase/auth';
+import { Eye, EyeOff } from 'lucide-react';
 
-import { auth } from '@/lib/firebase';
+import { useFirebase } from '@/firebase/provider';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -21,20 +22,22 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Eye, EyeOff } from 'lucide-react';
-
-const loginSchema = z.object({
-  email: z.string().email({ message: 'Por favor, insira um email válido.' }),
-  password: z.string().min(6, { message: 'A senha deve ter no mínimo 6 caracteres.' }),
-});
-
-type LoginFormValues = z.infer<typeof loginSchema>;
+import { useTranslation } from '@/lib/i18n';
 
 export default function LoginPage() {
+  const { t } = useTranslation();
   const router = useRouter();
+  const { auth } = useFirebase();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  
+  const loginSchema = z.object({
+    email: z.string().email({ message: t('login.validation.invalid_email') }),
+    password: z.string().min(6, { message: t('login.validation.password_length') }),
+  });
+
+  type LoginFormValues = z.infer<typeof loginSchema>;
 
   const {
     register,
@@ -49,15 +52,15 @@ export default function LoginPage() {
     try {
       await signInWithEmailAndPassword(auth, data.email, data.password);
       toast({
-        title: 'Login bem-sucedido!',
-        description: 'Redirecionando para o dashboard...',
+        title: t('login.toast.success_title'),
+        description: t('login.toast.success_description'),
       });
       router.push('/dashboard');
     } catch (error: any) {
       toast({
         variant: 'destructive',
-        title: 'Erro no login',
-        description: 'Email ou senha inválidos. Por favor, tente novamente.',
+        title: t('login.toast.error_title'),
+        description: t('login.toast.error_description'),
       });
     } finally {
       setLoading(false);
@@ -67,13 +70,13 @@ export default function LoginPage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Login</CardTitle>
-        <CardDescription>Acesse sua conta para gerenciar seus serviços.</CardDescription>
+        <CardTitle>{t('login.title')}</CardTitle>
+        <CardDescription>{t('login.description')}</CardDescription>
       </CardHeader>
       <form onSubmit={handleSubmit(onSubmit)}>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="email">{t('common.email')}</Label>
             <Input
               id="email"
               type="email"
@@ -85,10 +88,10 @@ export default function LoginPage() {
           </div>
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <Label htmlFor="password">Senha</Label>
+              <Label htmlFor="password">{t('common.password')}</Label>
               <Link href="/forgot-password" passHref>
                 <Button variant="link" className="h-auto p-0 text-sm">
-                    Esqueceu a senha?
+                    {t('login.forgot_password')}
                 </Button>
               </Link>
             </div>
@@ -117,12 +120,12 @@ export default function LoginPage() {
         </CardContent>
         <CardFooter className="flex flex-col gap-4">
           <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? 'Entrando...' : 'Entrar'}
+            {loading ? t('common.logging_in') : t('login.submit_button')}
           </Button>
           <div className="text-center text-sm text-muted-foreground">
-            Não tem uma conta?{' '}
+            {t('login.no_account')}{' '}
             <Link href="/signup" className="font-medium text-primary hover:underline">
-              Cadastre-se
+              {t('login.sign_up')}
             </Link>
           </div>
         </CardFooter>

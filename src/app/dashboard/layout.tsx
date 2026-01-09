@@ -1,18 +1,23 @@
+'use client';
 import { ProtectedRoute } from "@/lib/auth";
 import { Sidebar } from "@/components/sidebar";
 import { UserButton } from "@/components/user-button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { Menu, Bolt } from "lucide-react";
+import { Menu } from "lucide-react";
 import { Logo } from "@/components/logo";
 import Link from "next/link";
 import { NAV_LINKS } from "@/lib/constants";
+import { useTranslation } from "@/lib/i18n";
+
 
 export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const { t } = useTranslation();
+
   return (
     <ProtectedRoute>
       <div className="flex min-h-screen w-full">
@@ -23,14 +28,14 @@ export default function DashboardLayout({
               <SheetTrigger asChild>
                 <Button variant="outline" size="icon" className="shrink-0 lg:hidden">
                   <Menu className="h-5 w-5" />
-                  <span className="sr-only">Toggle navigation menu</span>
+                  <span className="sr-only">{t('dashboard.layout.toggle_nav')}</span>
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="flex flex-col p-0">
                 <SheetHeader className="flex h-16 flex-row items-center justify-between border-b px-6">
                   <Logo />
-                  <SheetTitle className="sr-only">Menu de Navegação</SheetTitle>
-                  <SheetDescription className="sr-only">Menu principal de navegação do aplicativo.</SheetDescription>
+                  <SheetTitle className="sr-only">{t('dashboard.layout.nav_menu')}</SheetTitle>
+                  <SheetDescription className="sr-only">{t('dashboard.layout.main_nav')}</SheetDescription>
                 </SheetHeader>
                 <nav className="grid gap-2 p-4 text-lg font-medium">
                   {NAV_LINKS.map((link) => (
@@ -40,7 +45,7 @@ export default function DashboardLayout({
                       className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary"
                     >
                       <link.icon className="h-5 w-5" />
-                      {link.label}
+                      {t(link.labelKey)}
                     </Link>
                   ))}
                 </nav>

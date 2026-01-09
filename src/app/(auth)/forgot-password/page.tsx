@@ -6,8 +6,9 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { sendPasswordResetEmail } from 'firebase/auth';
+import { ArrowLeft } from 'lucide-react';
 
-import { auth } from '@/lib/firebase';
+import { useFirebase } from '@/firebase/provider';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -20,18 +21,20 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { ArrowLeft } from 'lucide-react';
-
-const forgotPasswordSchema = z.object({
-  email: z.string().email({ message: 'Por favor, insira um email válido.' }),
-});
-
-type ForgotPasswordFormValues = z.infer<typeof forgotPasswordSchema>;
+import { useTranslation } from '@/lib/i18n';
 
 export default function ForgotPasswordPage() {
+  const { t, getTranslation } = useTranslation();
+  const { auth } = useFirebase();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  const forgotPasswordSchema = z.object({
+    email: z.string().email({ message: t('forgot_password.validation.invalid_email') }),
+  });
+
+  type ForgotPasswordFormValues = z.infer<typeof forgotPasswordSchema>;
 
   const {
     register,
@@ -49,8 +52,8 @@ export default function ForgotPasswordPage() {
     } catch (error: any) {
       toast({
         variant: 'destructive',
-        title: 'Erro ao enviar email',
-        description: 'Não foi possível enviar o email de redefinição. Verifique o email e tente novamente.',
+        title: t('forgot_password.toast.error_title'),
+        description: t('forgot_password.toast.error_description'),
       });
     } finally {
       setLoading(false);
@@ -61,16 +64,16 @@ export default function ForgotPasswordPage() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Verifique seu Email</CardTitle>
+          <CardTitle>{t('forgot_password.submitted.title')}</CardTitle>
           <CardDescription>
-            Enviamos um link para redefinir sua senha. Se não o encontrar, verifique sua caixa de spam.
+            {t('forgot_password.submitted.description')}
           </CardDescription>
         </CardHeader>
         <CardFooter>
           <Link href="/login" passHref className="w-full">
             <Button className="w-full">
               <ArrowLeft className="mr-2 h-4 w-4" />
-              Voltar para o Login
+              {t('forgot_password.submitted.back_to_login')}
             </Button>
           </Link>
         </CardFooter>
@@ -81,15 +84,15 @@ export default function ForgotPasswordPage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Esqueceu a senha?</CardTitle>
+        <CardTitle>{t('forgot_password.form.title')}</CardTitle>
         <CardDescription>
-          Digite seu email e enviaremos um link para redefinir sua senha.
+          {t('forgot_password.form.description')}
         </CardDescription>
       </CardHeader>
       <form onSubmit={handleSubmit(onSubmit)}>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="email">{t('common.email')}</Label>
             <Input
               id="email"
               type="email"
@@ -102,11 +105,11 @@ export default function ForgotPasswordPage() {
         </CardContent>
         <CardFooter className="flex flex-col gap-4">
           <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? 'Enviando...' : 'Enviar link'}
+            {loading ? t('common.sending') : t('forgot_password.form.submit_button')}
           </Button>
           <Link href="/login" passHref>
              <Button variant="ghost">
-                <ArrowLeft className="mr-2 h-4 w-4" /> Voltar para o Login
+                <ArrowLeft className="mr-2 h-4 w-4" /> {t('forgot_password.form.back_to_login')}
              </Button>
           </Link>
         </CardFooter>

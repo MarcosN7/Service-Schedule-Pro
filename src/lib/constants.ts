@@ -3,35 +3,29 @@ import {
   Calendar,
   Users,
   FileText,
-  Settings,
 } from 'lucide-react';
 
 export const NAV_LINKS = [
   {
     href: '/dashboard',
-    label: 'Dashboard',
+    labelKey: 'nav.dashboard',
     icon: LayoutDashboard,
   },
   {
     href: '/dashboard/schedules',
-    label: 'Agendamentos',
+    labelKey: 'nav.schedules',
     icon: Calendar,
   },
   {
     href: '/dashboard/clients',
-    label: 'Clientes',
+    labelKey: 'nav.clients',
     icon: Users,
   },
   {
     href: '/dashboard/reports',
-    label: 'Relatórios',
+    labelKey: 'nav.reports',
     icon: FileText,
   },
-  // {
-  //   href: '/dashboard/settings',
-  //   label: 'Configurações',
-  //   icon: Settings,
-  // },
 ];
 
 export const SERVICE_TYPES = [
@@ -41,6 +35,10 @@ export const SERVICE_TYPES = [
   'Manutenção Preventiva',
 ] as const;
 
+export const SERVICE_TYPE_KEYS = [
+    'cleaning', 'installation', 'repair', 'preventive_maintenance'
+] as const;
+
 export const APPOINTMENT_STATUSES = [
   'Pendente',
   'Confirmado',
@@ -48,9 +46,18 @@ export const APPOINTMENT_STATUSES = [
   'Cancelado',
 ] as const;
 
+export const APPOINTMENT_STATUS_KEYS = [
+    'pending', 'confirmed', 'completed', 'canceled'
+] as const;
+
+
 export const STATUS_COLORS: { [key: string]: string } = {
   Pendente: 'bg-yellow-500/80 border-yellow-500/90 text-yellow-950',
+  Pending: 'bg-yellow-500/80 border-yellow-500/90 text-yellow-950',
   Confirmado: 'bg-blue-500/80 border-blue-500/90 text-blue-950',
+  Confirmed: 'bg-blue-500/80 border-blue-500/90 text-blue-950',
   Concluído: 'bg-green-500/80 border-green-500/90 text-green-950',
+  Completed: 'bg-green-500/80 border-green-500/90 text-green-950',
   Cancelado: 'bg-red-500/80 border-red-500/90 text-red-950',
+  Canceled: 'bg-red-500/80 border-red-500/90 text-red-950',
 };

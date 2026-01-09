@@ -1,0 +1,256 @@
+{
+  "common": {
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "sending": "Enviando...",
+    "logging_in": "Iniciando sesión...",
+    "saving": "Guardando...",
+    "open_menu": "Abrir menú",
+    "actions": "Acciones",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "confirmation_title": "¿Estás seguro?",
+    "cancel": "Cancelar",
+    "continue": "Continuar",
+    "unauthenticated": "Necesitas iniciar sesión para ver esta página."
+  },
+  "nav": {
+    "dashboard": "Panel",
+    "schedules": "Agendas",
+    "clients": "Clientes",
+    "reports": "Informes"
+  },
+  "login": {
+    "title": "Iniciar sesión",
+    "description": "Accede a tu cuenta para gestionar tus servicios.",
+    "forgot_password": "¿Olvidaste tu contraseña?",
+    "submit_button": "Iniciar sesión",
+    "no_account": "¿No tienes una cuenta?",
+    "sign_up": "Regístrate",
+    "toast": {
+      "success_title": "¡Inicio de sesión exitoso!",
+      "success_description": "Redirigiendo al panel...",
+      "error_title": "Error de inicio de sesión",
+      "error_description": "Correo electrónico o contraseña no válidos. Por favor, inténtalo de nuevo."
+    },
+    "validation": {
+      "invalid_email": "Por favor, introduce un correo electrónico válido.",
+      "password_length": "La contraseña debe tener al menos 6 caracteres."
+    }
+  },
+  "signup": {
+    "title": "Registrarse",
+    "description": "Crea tu cuenta para empezar a gestionar tus servicios.",
+    "full_name": "Nombre completo",
+    "full_name_placeholder": "Tu nombre",
+    "password_placeholder": "Mínimo 6 caracteres",
+    "submit_button": "Crear cuenta",
+    "creating_account": "Creando cuenta...",
+    "have_account": "¿Ya tienes una cuenta?",
+    "login": "Iniciar sesión",
+    "toast": {
+      "success_title": "¡Cuenta creada con éxito!",
+      "success_description": "Serás redirigido al panel.",
+      "error_title": "Error de registro",
+      "error_description_default": "Ocurrió un error al crear tu cuenta. Por favor, inténtalo de nuevo.",
+      "error_email_in_use": "Este correo electrónico ya está en uso. Intenta iniciar sesión."
+    },
+    "validation": {
+      "name_length": "El nombre debe tener al menos 2 caracteres.",
+      "invalid_email": "Por favor, introduce un correo electrónico válido.",
+      "password_length": "La contraseña debe tener al menos 6 caracteres."
+    }
+  },
+  "forgot_password": {
+    "form": {
+      "title": "¿Olvidaste tu contraseña?",
+      "description": "Introduce tu correo electrónico y te enviaremos un enlace para restablecer tu contraseña.",
+      "submit_button": "Enviar enlace",
+      "back_to_login": "Volver a iniciar sesión"
+    },
+    "submitted": {
+      "title": "Revisa tu correo electrónico",
+      "description": "Hemos enviado un enlace para restablecer tu contraseña. Si no lo encuentras, revisa tu carpeta de spam.",
+      "back_to_login": "Volver a iniciar sesión"
+    },
+    "toast": {
+      "error_title": "Error al enviar el correo",
+      "error_description": "No se pudo enviar el correo de restablecimiento. Revisa el correo electrónico e inténtalo de nuevo."
+    },
+    "validation": {
+      "invalid_email": "Por favor, introduce un correo electrónico válido."
+    }
+  },
+  "dashboard": {
+    "title": "Panel",
+    "description": "Resumen de tus agendas y clientes.",
+    "layout": {
+      "toggle_nav": "Alternar menú de navegación",
+      "nav_menu": "Menú de navegación",
+      "main_nav": "Menú de navegación principal de la aplicación."
+    },
+    "stats": {
+      "upcoming": "Próximas citas (Hoy)",
+      "upcoming_desc": "Servicios programados para hoy",
+      "total_clients": "Clientes totales",
+      "total_clients_desc": "Total de clientes registrados",
+      "completed_services": "Servicios completados",
+      "completed_services_desc": "Este mes"
+    }
+  },
+  "clients": {
+    "title": "Clientes",
+    "description": "Gestiona tu lista de clientes.",
+    "search_placeholder": "Buscar por nombre...",
+    "new_client_button": "Nuevo cliente",
+    "edit_client_title": "Editar cliente",
+    "new_client_title": "Nuevo cliente",
+    "no_clients_found": "No se encontraron clientes.",
+    "delete_confirmation_description": "Esta acción no se puede deshacer. Esto eliminará permanentemente al cliente y sus datos.",
+    "table": {
+      "name": "Nombre",
+      "phone": "Teléfono",
+      "address": "Dirección",
+      "actions": "Acciones"
+    },
+    "toast": {
+      "load_error_title": "Error al cargar los clientes",
+      "load_error_description": "No tienes permiso para ver estos datos.",
+      "delete_success": "¡Cliente eliminado con éxito!",
+      "delete_error": "Error al eliminar el cliente."
+    }
+  },
+  "client_form": {
+    "name_label": "Nombre completo",
+    "name_placeholder": "Nombre del cliente",
+    "phone_label": "Teléfono / WhatsApp",
+    "address_label": "Dirección",
+    "address_placeholder": "Calle, número, barrio, ciudad",
+    "submit_button": "Guardar cliente",
+    "toast": {
+      "not_authenticated": "No estás autenticado.",
+      "update_success": "¡Cliente actualizado con éxito!",
+      "create_success": "¡Cliente creado con éxito!",
+      "error_title": "Ocurrió un error",
+      "error_description": "No se pudieron guardar los datos del cliente."
+    },
+    "validation": {
+      "name_length": "El nombre debe tener al menos 2 caracteres.",
+      "invalid_phone": "Número de teléfono no válido.",
+      "address_length": "Dirección demasiado corta."
+    }
+  },
+  "schedules": {
+    "title": "Agendas",
+    "description": "Gestiona tus servicios y visualiza tu agenda.",
+    "search_placeholder": "Buscar por cliente...",
+    "status_placeholder": "Estado",
+    "all_statuses": "Todos los estados",
+    "new_appointment_button": "Nueva cita",
+    "edit_appointment_title": "Editar cita",
+    "new_appointment_title": "Nueva cita",
+    "no_schedules_found": "No se encontraron citas para la fecha o filtros seleccionados.",
+    "delete_confirmation_description": "Esta acción no se puede deshacer. Esto eliminará permanentemente la cita.",
+    "table": {
+      "client": "Cliente",
+      "service": "Servicio",
+      "status": "Estado",
+      "time": "Hora",
+      "actions": "Acciones"
+    },
+    "toast": {
+      "load_error_title": "Error al cargar las citas",
+      "load_error_description": "No tienes permiso para ver estos datos.",
+      "delete_success": "¡Cita eliminada con éxito!",
+      "delete_error": "Error al eliminar la cita."
+    }
+  },
+  "schedule_form": {
+    "client_label": "Cliente",
+    "client_placeholder": "Seleccionar un cliente",
+    "service_type_label": "Tipo de servicio",
+    "service_type_placeholder": "Seleccionar el servicio",
+    "status_label": "Estado",
+    "status_placeholder": "Seleccionar el estado",
+    "date_label": "Fecha",
+    "date_placeholder": "Elegir una fecha",
+    "time_label": "Hora",
+    "value_label": "Valor ($)",
+    "notes_label": "Notas",
+    "notes_placeholder": "Detalles sobre el servicio, piezas necesarias, etc.",
+    "submit_button": "Guardar cita",
+    "toast": {
+      "not_authenticated": "No estás autenticado.",
+      "client_not_found": "Cliente no encontrado.",
+      "update_success": "¡Cita actualizada con éxito!",
+      "create_success": "¡Cita creada con éxito!",
+      "error_title": "Ocurrió un error",
+      "error_description": "No se pudo guardar la cita."
+    },
+    "validation": {
+        "select_client": "Seleccione un cliente.",
+        "select_service_type": "Seleccione un tipo de servicio.",
+        "date_required": "La fecha es obligatoria.",
+        "time_required": "La hora es obligatoria.",
+        "select_status": "Seleccione un estado."
+    }
+  },
+  "reports": {
+    "title": "Informes",
+    "description": "Genera informes de servicio para análisis y toma de decisiones.",
+    "generator": {
+      "title": "Generador de informes de servicio",
+      "description": "Selecciona un período para generar un informe detallado de los servicios prestados.",
+      "select_period": "Seleccionar un período",
+      "generate_button": "Generar informe",
+      "generating": "Generando...",
+      "report_generated_title": "Informe generado",
+      "print_button": "Imprimir informe",
+      "print_title": "Informe de servicio",
+      "validation": {
+        "select_period": "Seleccione un período."
+      },
+      "toast": {
+        "error_title": "Error al generar el informe",
+        "error_description": "No se pudo generar el informe. Inténtalo de nuevo más tarde."
+      }
+    }
+  },
+  "upcoming_schedules": {
+    "title": "Próximas citas",
+    "description": "Tus próximas 3 citas.",
+    "no_schedules": "No se encontraron próximas citas."
+  },
+  "schedules_by_day_chart": {
+    "title": "Citas de la semana",
+    "description": "Recuento de servicios programados para cada día de la semana actual.",
+    "no_schedules": "No hay citas esta semana."
+  },
+  "week_days": {
+    "sun": "Dom",
+    "mon": "Lun",
+    "tue": "Mar",
+    "wed": "Mié",
+    "thu": "Jue",
+    "fri": "Vie",
+    "sat": "Sáb"
+  },
+  "service_types": {
+    "cleaning": "Limpieza",
+    "installation": "Instalación",
+    "repair": "Reparación",
+    "preventive_maintenance": "Mantenimiento preventivo"
+  },
+  "appointment_statuses": {
+    "pending": "Pendiente",
+    "confirmed": "Confirmado",
+    "completed": "Completado",
+    "canceled": "Cancelado"
+  },
+  "user_button": {
+      "logout": "Cerrar sesión"
+  },
+  "language_switcher": {
+    "language": "Idioma"
+  }
+}

@@ -5,7 +5,7 @@ import { LogOut, User as UserIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 import { useAuth } from '@/lib/auth';
-import { auth } from '@/lib/firebase';
+import { useFirebase } from '@/firebase/provider';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   DropdownMenu,
@@ -16,9 +16,13 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Button } from './ui/button';
+import { useTranslation } from '@/lib/i18n';
+import { LanguageSwitcher } from './language-switcher';
 
 export function UserButton() {
+  const { t } = useTranslation();
   const { user } = useAuth();
+  const { auth } = useFirebase();
   const router = useRouter();
 
   const handleSignOut = async () => {
@@ -57,9 +61,11 @@ export function UserButton() {
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
+        <LanguageSwitcher />
+        <DropdownMenuSeparator />
         <DropdownMenuItem onClick={handleSignOut}>
           <LogOut className="mr-2 h-4 w-4" />
-          <span>Sair</span>
+          <span>{t('user_button.logout')}</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

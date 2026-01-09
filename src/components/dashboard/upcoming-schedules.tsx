@@ -1,3 +1,4 @@
+'use client';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import {
   Card,
@@ -8,19 +9,21 @@ import {
 } from '@/components/ui/card';
 import { Appointment } from '@/lib/definitions';
 import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
+import { useTranslation } from '@/lib/i18n';
 
 interface UpcomingSchedulesProps {
   schedules: Appointment[];
 }
 
 export function UpcomingSchedules({ schedules }: UpcomingSchedulesProps) {
+  const { t } = useTranslation();
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Próximos Agendamentos</CardTitle>
+        <CardTitle>{t('upcoming_schedules.title')}</CardTitle>
         <CardDescription>
-          Seus próximos 3 compromissos.
+          {t('upcoming_schedules.description')}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -50,7 +53,7 @@ export function UpcomingSchedules({ schedules }: UpcomingSchedulesProps) {
           </div>
         ) : (
           <div className="flex h-[150px] items-center justify-center">
-            <p className="text-muted-foreground">Nenhum agendamento futuro encontrado.</p>
+            <p className="text-muted-foreground">{t('upcoming_schedules.no_schedules')}</p>
           </div>
         )}
       </CardContent>

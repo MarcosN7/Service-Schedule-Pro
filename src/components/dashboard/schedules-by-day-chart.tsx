@@ -9,14 +9,25 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Appointment } from '@/lib/definitions';
+import { useTranslation } from '@/lib/i18n';
 
 interface SchedulesByDayChartProps {
   schedules: Appointment[];
 }
 
 export function SchedulesByDayChart({ schedules }: SchedulesByDayChartProps) {
+  const { t } = useTranslation();
+  
   const processDataForChart = () => {
-    const daysOfWeek = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+    const daysOfWeek = [
+        t('week_days.sun'),
+        t('week_days.mon'),
+        t('week_days.tue'),
+        t('week_days.wed'),
+        t('week_days.thu'),
+        t('week_days.fri'),
+        t('week_days.sat'),
+    ];
     const data = daysOfWeek.map(day => ({ name: day, total: 0 }));
 
     schedules.forEach(schedule => {
@@ -32,9 +43,9 @@ export function SchedulesByDayChart({ schedules }: SchedulesByDayChartProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Agendamentos da Semana</CardTitle>
+        <CardTitle>{t('schedules_by_day_chart.title')}</CardTitle>
         <CardDescription>
-          Contagem de serviços agendados para cada dia da semana atual.
+          {t('schedules_by_day_chart.description')}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -68,7 +79,7 @@ export function SchedulesByDayChart({ schedules }: SchedulesByDayChartProps) {
           </ResponsiveContainer>
         ) : (
           <div className="flex h-[300px] items-center justify-center">
-            <p className="text-muted-foreground">Nenhum agendamento esta semana.</p>
+            <p className="text-muted-foreground">{t('schedules_by_day_chart.no_schedules')}</p>
           </div>
         )}
       </CardContent>

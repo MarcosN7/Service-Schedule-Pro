@@ -1,11 +1,12 @@
 'use client';
 import { getDocs, collection, query, where, orderBy, Timestamp } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
+import { useFirebase } from '@/firebase/provider';
 import { Client } from '@/lib/definitions';
 import { ClientsClientPage } from './clients-client-page';
 import { useAuth } from '@/lib/auth';
 import { useState, useEffect } from 'react';
 import Loading from '../loading';
+import { useTranslation } from '@/lib/i18n';
 
 type ProcessedClient = Omit<Client, 'createdAt' | 'lastServiceDate'> & {
     createdAt: Date;
@@ -13,7 +14,9 @@ type ProcessedClient = Omit<Client, 'createdAt' | 'lastServiceDate'> & {
 };
 
 export default function ClientsPage() {
+    const { t } = useTranslation();
     const { user } = useAuth();
+    const { db } = useFirebase();
     const [clients, setClients] = useState<ProcessedClient[]>([]);
     const [loading, setLoading] = useState(true);
 
@@ -60,7 +63,7 @@ export default function ClientsPage() {
             setClients(data);
             setLoading(false);
         });
-    }, [user]);
+    }, [user, db]);
 
 
     if (loading) {
@@ -68,15 +71,15 @@ export default function ClientsPage() {
     }
 
     if (!user) {
-        return <p>Você precisa estar logado para ver os clientes.</p>;
+        return <p>{t('common.unauthenticated')}</p>;
     }
 
   return (
     <div className="flex flex-col gap-8">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Clientes</h1>
+        <h1 className="text-3xl font-bold tracking-tight">{t('clients.title')}</h1>
         <p className="text-muted-foreground">
-          Gerencie sua lista de clientes.
+          {t('clients.description')}
         </p>
       </div>
       <ClientsClientPage initialClients={clients} />

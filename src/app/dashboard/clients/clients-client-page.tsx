@@ -31,7 +31,7 @@ import { ClientForm } from './client-form';
 import { Input } from '@/components/ui/input';
 import { useAuth } from '@/lib/auth';
 import { collection, onSnapshot, query, where, orderBy } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
+import { useFirebase } from '@/firebase/provider';
 import { Card } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { deleteClient } from '../actions';
@@ -47,13 +47,16 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import Link from 'next/link';
+import { useTranslation } from '@/lib/i18n';
 
 interface ClientsClientPageProps {
   initialClients: (Omit<Client, 'createdAt'> & { createdAt: Date })[];
 }
 
 export function ClientsClientPage({ initialClients }: ClientsClientPageProps) {
+  const { t } = useTranslation();
   const { user } = useAuth();
+  const { db } = useFirebase();
   const { toast } = useToast();
   const [clients, setClients] = useState(initialClients);
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -78,12 +81,12 @@ export function ClientsClientPage({ initialClients }: ClientsClientPageProps) {
         console.error("Error fetching clients: ", error);
         toast({
             variant: "destructive",
-            title: "Erro ao carregar clientes",
-            description: "Você não tem permissão para visualizar estes dados.",
+            title: t('clients.toast.load_error_title'),
+            description: t('clients.toast.load_error_description'),
         });
     });
     return () => unsubscribe();
-  }, [user, toast]);
+  }, [user, toast, db, t]);
 
   const filteredClients = useMemo(() => {
     return clients.filter((client) =>
@@ -94,9 +97,9 @@ export function ClientsClientPage({ initialClients }: ClientsClientPageProps) {
   const handleDelete = async (id: string) => {
       try {
           await deleteClient(id);
-          toast({ title: 'Cliente deletado com sucesso!' });
+          toast({ title: t('clients.toast.delete_success') });
       } catch (error) {
-          toast({ variant: 'destructive', title: 'Erro ao deletar cliente.' });
+          toast({ variant: 'destructive', title: t('clients.toast.delete_error') });
       }
   }
 
@@ -104,7 +107,7 @@ export function ClientsClientPage({ initialClients }: ClientsClientPageProps) {
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-4 sm:flex-row sm:justify-between">
         <Input
-          placeholder="Buscar por nome..."
+          placeholder={t('clients.search_placeholder')}
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           className="max-w-sm"
@@ -113,12 +116,12 @@ export function ClientsClientPage({ initialClients }: ClientsClientPageProps) {
           <DialogTrigger asChild>
             <Button onClick={() => setSelectedClient(null)}>
               <PlusCircle className="mr-2 h-4 w-4" />
-              Novo Cliente
+              {t('clients.new_client_button')}
             </Button>
           </DialogTrigger>
           <DialogContent className="sm:max-w-[425px]">
             <DialogHeader>
-              <DialogTitle>{selectedClient ? 'Editar Cliente' : 'Novo Cliente'}</DialogTitle>
+              <DialogTitle>{selectedClient ? t('clients.edit_client_title') : t('clients.new_client_title')}</DialogTitle>
             </DialogHeader>
             <ClientForm client={selectedClient} onFinished={() => setIsFormOpen(false)} />
           </DialogContent>
@@ -128,10 +131,10 @@ export function ClientsClientPage({ initialClients }: ClientsClientPageProps) {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Nome</TableHead>
-              <TableHead>Telefone</TableHead>
-              <TableHead>Endereço</TableHead>
-              <TableHead>Ações</TableHead>
+              <TableHead>{t('clients.table.name')}</TableHead>
+              <TableHead>{t('clients.table.phone')}</TableHead>
+              <TableHead>{t('clients.table.address')}</TableHead>
+              <TableHead>{t('clients.table.actions')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -151,37 +154,37 @@ export function ClientsClientPage({ initialClients }: ClientsClientPageProps) {
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button variant="ghost" className="h-8 w-8 p-0">
-                            <span className="sr-only">Abrir menu</span>
+                            <span className="sr-only">{t('common.open_menu')}</span>
                             <MoreHorizontal className="h-4 w-4" />
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
-                          <DropdownMenuLabel>Ações</DropdownMenuLabel>
+                          <DropdownMenuLabel>{t('common.actions')}</DropdownMenuLabel>
                           <DropdownMenuItem
                             onClick={() => {
                               setSelectedClient(client);
                               setIsFormOpen(true);
                             }}
                           >
-                            Editar
+                            {t('common.edit')}
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
                            <AlertDialog>
                                 <AlertDialogTrigger asChild>
                                     <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
-                                        Deletar
+                                        {t('common.delete')}
                                     </DropdownMenuItem>
                                 </AlertDialogTrigger>
                                 <AlertDialogContent>
                                     <AlertDialogHeader>
-                                    <AlertDialogTitle>Você tem certeza?</AlertDialogTitle>
+                                    <AlertDialogTitle>{t('common.confirmation_title')}</AlertDialogTitle>
                                     <AlertDialogDescription>
-                                        Essa ação não pode ser desfeita. Isso irá deletar permanentemente o cliente e seus dados.
+                                        {t('clients.delete_confirmation_description')}
                                     </AlertDialogDescription>
                                     </AlertDialogHeader>
                                     <AlertDialogFooter>
-                                    <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                                    <AlertDialogAction onClick={() => handleDelete(client.id)}>Continuar</AlertDialogAction>
+                                    <AlertDialogCancel>{t('common.cancel')}</AlertDialogCancel>
+                                    <AlertDialogAction onClick={() => handleDelete(client.id)}>{t('common.continue')}</AlertDialogAction>
                                     </AlertDialogFooter>
                                 </AlertDialogContent>
                             </AlertDialog>
@@ -194,7 +197,7 @@ export function ClientsClientPage({ initialClients }: ClientsClientPageProps) {
             ) : (
               <TableRow>
                 <TableCell colSpan={4} className="h-24 text-center">
-                  Nenhum cliente encontrado.
+                  {t('clients.no_clients_found')}
                 </TableCell>
               </TableRow>
             )}

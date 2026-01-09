@@ -22,9 +22,9 @@ import {
 import { Button } from '@/components/ui/button';
 import { MoreHorizontal, PlusCircle } from 'lucide-react';
 import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
+import { enUS, es, ptBR } from 'date-fns/locale';
 import { Appointment, Client, AppointmentStatus } from '@/lib/definitions';
-import { STATUS_COLORS } from '@/lib/constants';
+import { STATUS_COLORS, APPOINTMENT_STATUS_KEYS } from '@/lib/constants';
 import {
   Dialog,
   DialogContent,
@@ -41,7 +41,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { APPOINTMENT_STATUSES } from '@/lib/constants';
 import { useAuth } from '@/lib/auth';
 import {
   collection,
@@ -50,7 +49,7 @@ import {
   where,
   orderBy,
 } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
+import { useFirebase } from '@/firebase/provider';
 import { Card, CardContent } from '@/components/ui/card';
 import { deleteAppointment } from '../actions';
 import { useToast } from '@/hooks/use-toast';
@@ -65,6 +64,13 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
+import { useTranslation } from '@/lib/i18n';
+
+const locales: { [key: string]: Locale } = {
+  'en': enUS,
+  'es': es,
+  'pt-BR': ptBR
+};
 
 interface SchedulesClientPageProps {
   initialSchedules: (Omit<Appointment, 'dateTime'> & { dateTime: Date })[];
@@ -75,7 +81,9 @@ export function SchedulesClientPage({
   initialSchedules,
   clients,
 }: SchedulesClientPageProps) {
+  const { t, language } = useTranslation();
   const { user } = useAuth();
+  const { db } = useFirebase();
   const { toast } = useToast();
   const [schedules, setSchedules] = useState(initialSchedules);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
@@ -84,9 +92,7 @@ export function SchedulesClientPage({
     (Omit<Appointment, 'dateTime'> & { dateTime: Date }) | null
   >(null);
   const [searchTerm, setSearchTerm] = useState('');
-  const [statusFilter, setStatusFilter] = useState<AppointmentStatus | 'Todos'>(
-    'Todos'
-  );
+  const [statusFilter, setStatusFilter] = useState<string>('Todos');
 
   useEffect(() => {
     if (!user) return;
@@ -106,12 +112,12 @@ export function SchedulesClientPage({
         console.error("Error fetching schedules: ", error);
         toast({
             variant: "destructive",
-            title: "Erro ao carregar agendamentos",
-            description: "Você não tem permissão para visualizar estes dados.",
+            title: t('schedules.toast.load_error_title'),
+            description: t('schedules.toast.load_error_description'),
         });
     });
     return () => unsubscribe();
-  }, [user, toast]);
+  }, [user, toast, db, t]);
 
   const filteredSchedules = useMemo(() => {
     return schedules.filter((schedule) => {
@@ -131,11 +137,13 @@ export function SchedulesClientPage({
   const handleDelete = async (id: string) => {
       try {
           await deleteAppointment(id);
-          toast({ title: 'Agendamento deletado com sucesso!' });
+          toast({ title: t('schedules.toast.delete_success') });
       } catch (error) {
-          toast({ variant: 'destructive', title: 'Erro ao deletar agendamento.' });
+          toast({ variant: 'destructive', title: t('schedules.toast.delete_error') });
       }
   }
+  
+  const locale = locales[language] || ptBR;
 
   return (
     <div className="grid gap-8 md:grid-cols-[280px_1fr]">
@@ -144,13 +152,13 @@ export function SchedulesClientPage({
           <DialogTrigger asChild>
             <Button className="w-full" onClick={() => setSelectedSchedule(null)}>
               <PlusCircle className="mr-2 h-4 w-4" />
-              Novo Agendamento
+              {t('schedules.new_appointment_button')}
             </Button>
           </DialogTrigger>
           <DialogContent className="sm:max-w-[425px]">
             <DialogHeader>
               <DialogTitle>
-                {selectedSchedule ? 'Editar Agendamento' : 'Novo Agendamento'}
+                {selectedSchedule ? t('schedules.edit_appointment_title') : t('schedules.new_appointment_title')}
               </DialogTitle>
             </DialogHeader>
             <ScheduleForm
@@ -166,7 +174,7 @@ export function SchedulesClientPage({
               mode="single"
               selected={selectedDate}
               onSelect={setSelectedDate}
-              locale={ptBR}
+              locale={locale}
               className="p-0"
               classNames={{
                 day_selected: "bg-primary text-primary-foreground hover:bg-primary/90",
@@ -189,7 +197,7 @@ export function SchedulesClientPage({
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-4 sm:flex-row">
           <Input
-            placeholder="Buscar por cliente..."
+            placeholder={t('schedules.search_placeholder')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="flex-1"
@@ -199,13 +207,13 @@ export function SchedulesClientPage({
             onValueChange={(value) => setStatusFilter(value as AppointmentStatus | 'Todos')}
           >
             <SelectTrigger className="w-full sm:w-[180px]">
-              <SelectValue placeholder="Status" />
+              <SelectValue placeholder={t('schedules.status_placeholder')} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="Todos">Todos Status</SelectItem>
-              {APPOINTMENT_STATUSES.map((status) => (
-                <SelectItem key={status} value={status}>
-                  {status}
+              <SelectItem value="Todos">{t('schedules.all_statuses')}</SelectItem>
+              {APPOINTMENT_STATUS_KEYS.map((key) => (
+                <SelectItem key={key} value={t(`appointment_statuses.${key}`)}>
+                  {t(`appointment_statuses.${key}`)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -215,11 +223,11 @@ export function SchedulesClientPage({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Cliente</TableHead>
-                <TableHead>Serviço</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Horário</TableHead>
-                <TableHead>Ações</TableHead>
+                <TableHead>{t('schedules.table.client')}</TableHead>
+                <TableHead>{t('schedules.table.service')}</TableHead>
+                <TableHead>{t('schedules.table.status')}</TableHead>
+                <TableHead>{t('schedules.table.time')}</TableHead>
+                <TableHead>{t('schedules.table.actions')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -234,7 +242,7 @@ export function SchedulesClientPage({
                     </TableCell>
                     <TableCell>{schedule.serviceType}</TableCell>
                     <TableCell>
-                      <Badge className={cn(STATUS_COLORS[schedule.status])}>
+                      <Badge className={cn(STATUS_COLORS[schedule.status as keyof typeof STATUS_COLORS])}>
                         {schedule.status}
                       </Badge>
                     </TableCell>
@@ -245,37 +253,37 @@ export function SchedulesClientPage({
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button variant="ghost" className="h-8 w-8 p-0">
-                            <span className="sr-only">Abrir menu</span>
+                            <span className="sr-only">{t('common.open_menu')}</span>
                             <MoreHorizontal className="h-4 w-4" />
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
-                          <DropdownMenuLabel>Ações</DropdownMenuLabel>
+                          <DropdownMenuLabel>{t('common.actions')}</DropdownMenuLabel>
                           <DropdownMenuItem
                             onClick={() => {
                               setSelectedSchedule(schedule);
                               setIsFormOpen(true);
                             }}
                           >
-                            Editar
+                            {t('common.edit')}
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
                            <AlertDialog>
                                 <AlertDialogTrigger asChild>
                                     <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
-                                        Deletar
+                                        {t('common.delete')}
                                     </DropdownMenuItem>
                                 </AlertDialogTrigger>
                                 <AlertDialogContent>
                                     <AlertDialogHeader>
-                                    <AlertDialogTitle>Você tem certeza?</AlertDialogTitle>
+                                    <AlertDialogTitle>{t('common.confirmation_title')}</AlertDialogTitle>
                                     <AlertDialogDescription>
-                                        Essa ação não pode ser desfeita. Isso irá deletar permanentemente o agendamento.
+                                        {t('schedules.delete_confirmation_description')}
                                     </AlertDialogDescription>
                                     </AlertDialogHeader>
                                     <AlertDialogFooter>
-                                    <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                                    <AlertDialogAction onClick={() => handleDelete(schedule.id)}>Continuar</AlertDialogAction>
+                                    <AlertDialogCancel>{t('common.cancel')}</AlertDialogCancel>
+                                    <AlertDialogAction onClick={() => handleDelete(schedule.id)}>{t('common.continue')}</AlertDialogAction>
                                     </AlertDialogFooter>
                                 </AlertDialogContent>
                             </AlertDialog>
@@ -290,8 +298,7 @@ export function SchedulesClientPage({
                     colSpan={5}
                     className="h-24 text-center text-muted-foreground"
                   >
-                    Nenhum agendamento encontrado para a data ou filtros
-                    selecionados.
+                    {t('schedules.no_schedules_found')}
                   </TableCell>
                 </TableRow>
               )}

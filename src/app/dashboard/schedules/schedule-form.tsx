@@ -1,4 +1,3 @@
-
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -31,7 +30,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { CalendarIcon } from 'lucide-react';
 import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
+import { enUS, es, ptBR } from 'date-fns/locale';
 import { useToast } from '@/hooks/use-toast';
 import {
   Appointment,
@@ -39,41 +38,66 @@ import {
   ServiceType,
   AppointmentStatus,
 } from '@/lib/definitions';
-import { SERVICE_TYPES, APPOINTMENT_STATUSES } from '@/lib/constants';
+import { SERVICE_TYPES, APPOINTMENT_STATUSES, SERVICE_TYPE_KEYS, APPOINTMENT_STATUS_KEYS } from '@/lib/constants';
 import { createAppointment, updateAppointment } from '../actions';
 import { useState } from 'react';
 import { useAuth } from '@/lib/auth';
+import { useTranslation } from '@/lib/i18n';
 
-const scheduleFormSchema = z.object({
-  clientId: z.string().min(1, 'Selecione um cliente.'),
-  serviceType: z.enum(SERVICE_TYPES, {
-    required_error: 'Selecione um tipo de serviço.',
-  }),
-  date: z.date({ required_error: 'A data é obrigatória.' }),
-  time: z.string().min(1, 'A hora é obrigatória.'),
-  status: z.enum(APPOINTMENT_STATUSES, {
-    required_error: 'Selecione um status.',
-  }),
-  notes: z.string().optional(),
-  value: z.coerce.number().optional(),
-});
 
-type ScheduleFormValues = z.infer<typeof scheduleFormSchema>;
+const locales: { [key: string]: Locale } = {
+    'en': enUS,
+    'es': es,
+    'pt-BR': ptBR
+};
+
+const ScheduleForm = ({
+  clients,
+  schedule,
+  onFinished,
+}: ScheduleFormProps) => {
+    const { t, language } = useTranslation();
+    const scheduleFormSchema = z.object({
+        clientId: z.string().min(1, t('schedule_form.validation.select_client')),
+        serviceType: z.enum(SERVICE_TYPES, {
+          required_error: t('schedule_form.validation.select_service_type'),
+        }),
+        date: z.date({ required_error: t('schedule_form.validation.date_required') }),
+        time: z.string().min(1, t('schedule_form.validation.time_required')),
+        status: z.enum(APPOINTMENT_STATUSES, {
+          required_error: t('schedule_form.validation.select_status'),
+        }),
+        notes: z.string().optional(),
+        value: z.coerce.number().optional(),
+      });
+
+    return <ScheduleFormComponent clients={clients} schedule={schedule} onFinished={onFinished} scheduleFormSchema={scheduleFormSchema} language={language}/>
+}
+
 
 interface ScheduleFormProps {
   clients: Client[];
   schedule?: (Omit<Appointment, 'dateTime'> & { dateTime: Date }) | null;
   onFinished: () => void;
 }
+interface ScheduleFormComponentProps extends ScheduleFormProps {
+    scheduleFormSchema: any;
+    language: string;
+}
 
-export function ScheduleForm({
+function ScheduleFormComponent({
   clients,
   schedule,
   onFinished,
-}: ScheduleFormProps) {
+  scheduleFormSchema,
+  language
+}: ScheduleFormComponentProps) {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+
+  type ScheduleFormValues = z.infer<typeof scheduleFormSchema>;
 
   const defaultValues: Partial<ScheduleFormValues> = schedule
     ? {
@@ -103,14 +127,14 @@ export function ScheduleForm({
 
   async function onSubmit(data: ScheduleFormValues) {
     if (!user) {
-      toast({ variant: 'destructive', title: 'Você não está autenticado.' });
+      toast({ variant: 'destructive', title: t('schedule_form.toast.not_authenticated') });
       return;
     }
 
     setLoading(true);
     const client = clients.find((c) => c.id === data.clientId);
     if (!client) {
-      toast({ variant: 'destructive', title: 'Cliente não encontrado.' });
+      toast({ variant: 'destructive', title: t('schedule_form.toast.client_not_found') });
       setLoading(false);
       return;
     }
@@ -126,30 +150,32 @@ export function ScheduleForm({
       serviceType: data.serviceType,
       status: data.status,
       notes: data.notes,
-      dateTime,
       value: data.value,
+      dateTime,
       userId: user.uid,
     };
 
     try {
       if (schedule) {
         await updateAppointment(schedule.id, appointmentData);
-        toast({ title: 'Agendamento atualizado com sucesso!' });
+        toast({ title: t('schedule_form.toast.update_success') });
       } else {
         await createAppointment(appointmentData);
-        toast({ title: 'Agendamento criado com sucesso!' });
+        toast({ title: t('schedule_form.toast.create_success') });
       }
       onFinished();
     } catch (error) {
       toast({
         variant: 'destructive',
-        title: 'Ocorreu um erro',
-        description: 'Não foi possível salvar o agendamento.',
+        title: t('schedule_form.toast.error_title'),
+        description: t('schedule_form.toast.error_description'),
       });
     } finally {
         setLoading(false);
     }
   }
+  
+  const locale = locales[language] || ptBR;
 
   return (
     <Form {...form}>
@@ -159,11 +185,11 @@ export function ScheduleForm({
           name="clientId"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Cliente</FormLabel>
+              <FormLabel>{t('schedule_form.client_label')}</FormLabel>
               <Select onValueChange={field.onChange} defaultValue={field.value}>
                 <FormControl>
                   <SelectTrigger>
-                    <SelectValue placeholder="Selecione um cliente" />
+                    <SelectValue placeholder={t('schedule_form.client_placeholder')} />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
@@ -186,20 +212,20 @@ export function ScheduleForm({
             name="serviceType"
             render={({ field }) => (
                 <FormItem>
-                <FormLabel>Tipo de Serviço</FormLabel>
+                <FormLabel>{t('schedule_form.service_type_label')}</FormLabel>
                 <Select
                     onValueChange={field.onChange}
                     defaultValue={field.value}
                 >
                     <FormControl>
                     <SelectTrigger>
-                        <SelectValue placeholder="Selecione o serviço" />
+                        <SelectValue placeholder={t('schedule_form.service_type_placeholder')} />
                     </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                    {SERVICE_TYPES.map((type) => (
-                        <SelectItem key={type} value={type}>
-                        {type}
+                    {SERVICE_TYPE_KEYS.map((key) => (
+                        <SelectItem key={key} value={t(`service_types.${key}`)}>
+                            {t(`service_types.${key}`)}
                         </SelectItem>
                     ))}
                     </SelectContent>
@@ -213,17 +239,17 @@ export function ScheduleForm({
                 name="status"
                 render={({ field }) => (
                     <FormItem>
-                    <FormLabel>Status</FormLabel>
+                    <FormLabel>{t('schedule_form.status_label')}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                         <SelectTrigger>
-                            <SelectValue placeholder="Selecione o status" />
+                            <SelectValue placeholder={t('schedule_form.status_placeholder')} />
                         </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                        {APPOINTMENT_STATUSES.map((status) => (
-                            <SelectItem key={status} value={status}>
-                            {status}
+                        {APPOINTMENT_STATUS_KEYS.map((key) => (
+                            <SelectItem key={key} value={t(`appointment_statuses.${key}`)}>
+                            {t(`appointment_statuses.${key}`)}
                             </SelectItem>
                         ))}
                         </SelectContent>
@@ -240,7 +266,7 @@ export function ScheduleForm({
             name="date"
             render={({ field }) => (
               <FormItem className="flex flex-col">
-                <FormLabel>Data</FormLabel>
+                <FormLabel>{t('schedule_form.date_label')}</FormLabel>
                 <Popover>
                   <PopoverTrigger asChild>
                     <FormControl>
@@ -252,9 +278,9 @@ export function ScheduleForm({
                         )}
                       >
                         {field.value ? (
-                          format(field.value, 'PPP', { locale: ptBR })
+                          format(field.value, 'PPP', { locale })
                         ) : (
-                          <span>Escolha uma data</span>
+                          <span>{t('schedule_form.date_placeholder')}</span>
                         )}
                         <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                       </Button>
@@ -267,7 +293,7 @@ export function ScheduleForm({
                       onSelect={field.onChange}
                       disabled={(date) => date < new Date('1900-01-01')}
                       initialFocus
-                      locale={ptBR}
+                      locale={locale}
                     />
                   </PopoverContent>
                 </Popover>
@@ -281,8 +307,8 @@ export function ScheduleForm({
             name="time"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Hora</FormLabel>
-                <Input type="time" {...field} />
+                <FormLabel>{t('schedule_form.time_label')}</FormLabel>
+                <Input type="time" {...field} value={field.value ?? ''}/>
                 <FormMessage />
               </FormItem>
             )}
@@ -294,9 +320,9 @@ export function ScheduleForm({
             name="value"
             render={({ field }) => (
                 <FormItem>
-                    <FormLabel>Valor (R$)</FormLabel>
+                    <FormLabel>{t('schedule_form.value_label')}</FormLabel>
                     <FormControl>
-                        <Input type="number" placeholder="0,00" {...field} />
+                        <Input type="number" placeholder="0,00" {...field} value={field.value ?? ''}/>
                     </FormControl>
                     <FormMessage />
                 </FormItem>
@@ -308,11 +334,12 @@ export function ScheduleForm({
           name="notes"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Anotações</FormLabel>
+              <FormLabel>{t('schedule_form.notes_label')}</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="Detalhes sobre o serviço, peças necessárias, etc."
+                  placeholder={t('schedule_form.notes_placeholder')}
                   {...field}
+                  value={field.value ?? ''}
                 />
               </FormControl>
               <FormMessage />
@@ -321,9 +348,11 @@ export function ScheduleForm({
         />
 
         <Button type="submit" className="w-full" disabled={loading}>
-          {loading ? 'Salvando...' : 'Salvar Agendamento'}
+          {loading ? t('common.saving') : t('schedule_form.submit_button')}
         </Button>
       </form>
     </Form>
   );
 }
+
+export { ScheduleForm };
