@@ -1,44 +1,75 @@
-import { getDocs, collection, query, where, orderBy } from 'firebase/firestore';
-import { db, auth } from '@/lib/firebase';
+'use client';
+import { getDocs, collection, query, where, orderBy, Timestamp } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
 import { Client } from '@/lib/definitions';
 import { ClientsClientPage } from './clients-client-page';
+import { useAuth } from '@/lib/auth';
+import { useState, useEffect } from 'react';
+import Loading from '../loading';
 
-async function getClients(userId: string): Promise<Client[]> {
-  const q = query(
-    collection(db, 'clients'),
-    where('userId', '==', userId),
-    orderBy('name', 'asc')
-  );
-  
-  try {
-    const querySnapshot = await getDocs(q);
-    const clients = querySnapshot.docs.map(doc => {
-      const data = doc.data();
-      return {
-        id: doc.id,
-        ...data,
-        createdAt: data.createdAt.toDate().toISOString(),
-      };
-    });
-    return clients as unknown as Client[];
-  } catch (error) {
-    console.error("Error fetching clients: ", error);
-    return [];
-  }
-}
+type ProcessedClient = Omit<Client, 'createdAt' | 'lastServiceDate'> & {
+    createdAt: Date;
+    lastServiceDate?: Date;
+};
 
-export default async function ClientsPage() {
-    const userId = auth.currentUser?.uid;
-    if (!userId) {
-        return <p>Você precisa estar logado para ver os clientes.</p>;
+export default function ClientsPage() {
+    const { user } = useAuth();
+    const [clients, setClients] = useState<ProcessedClient[]>([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        if (!user) {
+            setLoading(false);
+            return;
+        };
+
+        async function getClients(userId: string): Promise<ProcessedClient[]> {
+            const q = query(
+                collection(db, 'clients'),
+                where('userId', '==', userId),
+                orderBy('name', 'asc')
+            );
+
+            try {
+                const querySnapshot = await getDocs(q);
+                const clientsData = querySnapshot.docs.map(doc => {
+                    const data = doc.data();
+                    
+                    const processedData: ProcessedClient = {
+                        id: doc.id,
+                        userId: data.userId,
+                        name: data.name,
+                        phone: data.phone,
+                        address: data.address,
+                        createdAt: (data.createdAt as Timestamp).toDate(),
+                    };
+                    if (data.lastServiceDate) {
+                        processedData.lastServiceDate = (data.lastServiceDate as Timestamp).toDate();
+                    }
+
+                    return processedData;
+                });
+                return clientsData;
+            } catch (error) {
+                console.error("Error fetching clients: ", error);
+                return [];
+            }
+        }
+
+        getClients(user.uid).then(data => {
+            setClients(data);
+            setLoading(false);
+        });
+    }, [user]);
+
+
+    if (loading) {
+        return <Loading />;
     }
 
-    const clients = await getClients(userId);
-  
-    const processedClients = clients.map(c => ({
-      ...c,
-      createdAt: new Date((c.createdAt as unknown as string)),
-    }));
+    if (!user) {
+        return <p>Você precisa estar logado para ver os clientes.</p>;
+    }
 
   return (
     <div className="flex flex-col gap-8">
@@ -48,7 +79,7 @@ export default async function ClientsPage() {
           Gerencie sua lista de clientes.
         </p>
       </div>
-      <ClientsClientPage initialClients={processedClients} />
+      <ClientsClientPage initialClients={clients} />
     </div>
   );
 }
