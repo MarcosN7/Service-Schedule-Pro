@@ -6,7 +6,7 @@ import {
   Timestamp,
   orderBy,
   limit,
-  getCount,
+  getCountFromServer,
 } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { auth } from '@/lib/firebase';
@@ -15,7 +15,6 @@ import { Users, Wrench, CheckCircle } from 'lucide-react';
 import { Appointment } from '@/lib/definitions';
 import { SchedulesByDayChart } from '@/components/dashboard/schedules-by-day-chart';
 import { UpcomingSchedules } from '@/components/dashboard/upcoming-schedules';
-import { get } from 'http';
 
 async function getDashboardData(userId: string) {
   const now = new Date();
@@ -68,8 +67,8 @@ async function getDashboardData(userId: string) {
       weekSchedulesSnap
     ] = await Promise.all([
         getDocs(upcomingQuery),
-        getCount(completedThisMonthQuery),
-        getCount(clientsQuery),
+        getCountFromServer(completedThisMonthQuery),
+        getCountFromServer(clientsQuery),
         getDocs(weekSchedulesQuery)
     ]);
 
