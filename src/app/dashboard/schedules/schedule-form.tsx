@@ -1,3 +1,4 @@
+
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -41,6 +42,7 @@ import {
 import { SERVICE_TYPES, APPOINTMENT_STATUSES } from '@/lib/constants';
 import { createAppointment, updateAppointment } from '../actions';
 import { useState } from 'react';
+import { useAuth } from '@/lib/auth';
 
 const scheduleFormSchema = z.object({
   clientId: z.string().min(1, 'Selecione um cliente.'),
@@ -69,6 +71,7 @@ export function ScheduleForm({
   schedule,
   onFinished,
 }: ScheduleFormProps) {
+  const { user } = useAuth();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
 
@@ -95,6 +98,11 @@ export function ScheduleForm({
   const selectedClient = clients.find(c => c.id === form.watch('clientId'));
 
   async function onSubmit(data: ScheduleFormValues) {
+    if (!user) {
+      toast({ variant: 'destructive', title: 'Você não está autenticado.' });
+      return;
+    }
+
     setLoading(true);
     const client = clients.find((c) => c.id === data.clientId);
     if (!client) {
@@ -116,6 +124,7 @@ export function ScheduleForm({
       notes: data.notes,
       dateTime,
       value: data.value,
+      userId: user.uid,
     };
 
     try {
@@ -205,7 +214,7 @@ export function ScheduleForm({
                         <FormControl>
                         <SelectTrigger>
                             <SelectValue placeholder="Selecione o status" />
-                        </SelectTrigger>
+                        </Trigger>
                         </FormControl>
                         <SelectContent>
                         {APPOINTMENT_STATUSES.map((status) => (

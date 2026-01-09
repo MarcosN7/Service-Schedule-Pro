@@ -1,3 +1,4 @@
+
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -17,6 +18,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Client } from '@/lib/definitions';
 import { createClient, updateClient } from '../actions';
 import { useState } from 'react';
+import { useAuth } from '@/lib/auth';
 
 const clientFormSchema = z.object({
   name: z.string().min(2, { message: 'O nome deve ter pelo menos 2 caracteres.' }),
@@ -32,6 +34,7 @@ interface ClientFormProps {
 }
 
 export function ClientForm({ client, onFinished }: ClientFormProps) {
+  const { user } = useAuth();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
 
@@ -49,13 +52,20 @@ export function ClientForm({ client, onFinished }: ClientFormProps) {
   });
 
   async function onSubmit(data: ClientFormValues) {
+    if (!user) {
+        toast({
+            variant: 'destructive',
+            title: 'Você não está autenticado.',
+        });
+        return;
+    }
     setLoading(true);
     try {
       if (client) {
-        await updateClient(client.id, data);
+        await updateClient(client.id, { ...data, userId: user.uid });
         toast({ title: 'Cliente atualizado com sucesso!' });
       } else {
-        await createClient(data);
+        await createClient({ ...data, userId: user.uid });
         toast({ title: 'Cliente criado com sucesso!' });
       }
       onFinished();
