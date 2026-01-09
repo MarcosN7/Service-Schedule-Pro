@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { CalendarIcon } from 'lucide-react';
-import { format } from 'date-fns';
+import { format, Locale } from 'date-fns';
 import { enUS, es, ptBR } from 'date-fns/locale';
 import { DateRange } from 'react-day-picker';
 
@@ -148,7 +148,7 @@ function ReportGeneratorComponent({reportSchema, language}: {reportSchema: any, 
                 />
               </PopoverContent>
             </Popover>
-             {form.formState.errors.dateRange && <p className="text-sm text-destructive">{form.formState.errors.dateRange.message}</p>}
+             {form.formState.errors.dateRange && <p className="text-sm text-destructive">{(form.formState.errors.dateRange as any).message}</p>}
           </div>
         </CardContent>
         <CardFooter className="border-t px-6 py-4">

@@ -8,7 +8,7 @@ import { useState, useEffect } from 'react';
 import Loading from '../loading';
 import { useTranslation } from '@/lib/i18n';
 
-type ProcessedAppointment = Omit<Appointment, 'dateTime' | 'createdAt' | 'updatedAt'> & {
+export type ProcessedAppointment = Omit<Appointment, 'dateTime' | 'createdAt' | 'updatedAt'> & {
     dateTime: Date;
     createdAt: Date;
     updatedAt: Date;

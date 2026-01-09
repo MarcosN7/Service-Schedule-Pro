@@ -8,7 +8,7 @@ import { useState, useEffect } from 'react';
 import Loading from '../loading';
 import { useTranslation } from '@/lib/i18n';
 
-type ProcessedClient = Omit<Client, 'createdAt' | 'lastServiceDate'> & {
+export type ProcessedClient = Omit<Client, 'createdAt' | 'lastServiceDate'> & {
     createdAt: Date;
     lastServiceDate?: Date;
 };

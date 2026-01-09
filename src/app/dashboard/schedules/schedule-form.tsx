@@ -29,7 +29,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { CalendarIcon } from 'lucide-react';
-import { format } from 'date-fns';
+import { format, Locale } from 'date-fns';
 import { enUS, es, ptBR } from 'date-fns/locale';
 import { useToast } from '@/hooks/use-toast';
 import {
@@ -38,6 +38,7 @@ import {
   ServiceType,
   AppointmentStatus,
 } from '@/lib/definitions';
+import { ProcessedAppointment } from './page';
 import { SERVICE_TYPES, APPOINTMENT_STATUSES, SERVICE_TYPE_KEYS, APPOINTMENT_STATUS_KEYS } from '@/lib/constants';
 import { createAppointment, updateAppointment } from '../actions';
 import { useState } from 'react';
@@ -75,9 +76,9 @@ const ScheduleForm = ({
 }
 
 
-interface ScheduleFormProps {
+export interface ScheduleFormProps {
   clients: Client[];
-  schedule?: (Omit<Appointment, 'dateTime'> & { dateTime: Date }) | null;
+  schedule?: ProcessedAppointment | null;
   onFinished: () => void;
 }
 interface ScheduleFormComponentProps extends ScheduleFormProps {
