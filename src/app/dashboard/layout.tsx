@@ -1,0 +1,58 @@
+import { ProtectedRoute } from "@/lib/auth";
+import { Sidebar } from "@/components/sidebar";
+import { UserButton } from "@/components/user-button";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Button } from "@/components/ui/button";
+import { Menu, Bolt } from "lucide-react";
+import { Logo } from "@/components/logo";
+import Link from "next/link";
+import { NAV_LINKS } from "@/lib/constants";
+
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <ProtectedRoute>
+      <div className="flex min-h-screen w-full">
+        <Sidebar />
+        <div className="flex flex-1 flex-col">
+          <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="outline" size="icon" className="shrink-0 lg:hidden">
+                  <Menu className="h-5 w-5" />
+                  <span className="sr-only">Toggle navigation menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className="flex flex-col p-0">
+                <div className="flex h-16 items-center border-b px-6">
+                  <Logo />
+                </div>
+                <nav className="grid gap-2 p-4 text-lg font-medium">
+                  {NAV_LINKS.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary"
+                    >
+                      <link.icon className="h-5 w-5" />
+                      {link.label}
+                    </Link>
+                  ))}
+                </nav>
+              </SheetContent>
+            </Sheet>
+            <div className="flex w-full items-center justify-end">
+              <UserButton />
+            </div>
+          </header>
+          <main className="flex-1 bg-background p-4 md:p-6 lg:p-8">
+            {children}
+          </main>
+        </div>
+      </div>
+    </ProtectedRoute>
+  );
+}
