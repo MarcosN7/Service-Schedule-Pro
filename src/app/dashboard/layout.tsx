@@ -1,7 +1,7 @@
 import { ProtectedRoute } from "@/lib/auth";
 import { Sidebar } from "@/components/sidebar";
 import { UserButton } from "@/components/user-button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Menu, Bolt } from "lucide-react";
 import { Logo } from "@/components/logo";
@@ -27,9 +27,11 @@ export default function DashboardLayout({
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="flex flex-col p-0">
-                <div className="flex h-16 items-center border-b px-6">
+                <SheetHeader className="flex h-16 flex-row items-center justify-between border-b px-6">
                   <Logo />
-                </div>
+                  <SheetTitle className="sr-only">Menu de Navegação</SheetTitle>
+                  <SheetDescription className="sr-only">Menu principal de navegação do aplicativo.</SheetDescription>
+                </SheetHeader>
                 <nav className="grid gap-2 p-4 text-lg font-medium">
                   {NAV_LINKS.map((link) => (
                     <Link
