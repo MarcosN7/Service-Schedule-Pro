@@ -5,19 +5,29 @@ service cloud.firestore {
       allow create: if request.auth != null;
       allow read, update, delete: if request.auth != null && request.auth.uid == userId;
     }
+    
+    // Rules for clients collection
     match /clients/{clientId} {
-      allow read, create, update, delete: if request.auth != null && request.auth.uid == request.resource.data.userId;
-    }
-     match /appointments/{appointmentId} {
-      allow read, create, update, delete: if request.auth != null && request.auth.uid == request.resource.data.userId;
+      // Allow creation if the new document's userId matches the user's uid
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      
+      // Allow read, update, delete if the user owns the document
+      allow read, update, delete: if request.auth != null && get(/databases/$(database)/documents/clients/$(clientId)).data.userId == request.auth.uid;
+
+      // Allow listing clients if the query is filtering by the user's own uid
+      allow list: if request.auth != null && request.query.userId == request.auth.uid;
     }
 
-    // Allow list operations for the user's own data
-    match /clients/{clientId} {
-        allow list: if request.auth != null && request.query.resource.data.userId == request.auth.uid;
-    }
+    // Rules for appointments collection
     match /appointments/{appointmentId} {
-        allow list: if request.auth != null && request.query.resource.data.userId == request.auth.uid;
+      // Allow creation if the new document's userId matches the user's uid
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+
+      // Allow read, update, delete if the user owns the document
+      allow read, update, delete: if request.auth != null && get(/databases/$(database)/documents/appointments/$(appointmentId)).data.userId == request.auth.uid;
+
+      // Allow listing appointments if the query is filtering by the user's own uid
+      allow list: if request.auth != null && request.query.userId == request.auth.uid;
     }
   }
 }
